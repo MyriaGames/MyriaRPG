@@ -134,9 +134,14 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         private void EquipItem(InventoryItemViewModel itemViewModel)
         {
             if (itemViewModel?.Item is not EquipmentItem equipment) return;
-            if (!equipment.IsUsableBy(_character))
+            if (!equipment.FitsClass(_character))
             {
                 ShowNotification(Localization.T("pg.inventory.wrong_class"));
+                return;
+            }
+            if (!equipment.MeetsLevel(_character))
+            {
+                ShowNotification(Localization.T("pg.inventory.level_too_low", equipment.RequiredLevel));
                 return;
             }
             ExecuteEquip(equipment);
@@ -273,6 +278,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         private string _classText = "";
         private Brush _classColor = s_classMuted;
         private bool _hasClassInfo;
+        private string _levelText = "";
+        private Brush _levelColor = s_classMuted;
+        private bool _hasLevelInfo;
 
         private static readonly Brush s_classCompatible   = MakeBrush(0x6F, 0xCF, 0x97);
         private static readonly Brush s_classIncompatible = MakeBrush(0xCF, 0x66, 0x79);
@@ -309,6 +317,10 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         public string ClassText { get => _classText; private set => SetProperty(ref _classText, value); }
         public Brush ClassColor { get => _classColor; private set => SetProperty(ref _classColor, value); }
         public bool HasClassInfo { get => _hasClassInfo; private set => SetProperty(ref _hasClassInfo, value); }
+        /// <summary>"Requires level N" for gear with a level requirement; red while the character is below it.</summary>
+        public string LevelText { get => _levelText; private set => SetProperty(ref _levelText, value); }
+        public Brush LevelColor { get => _levelColor; private set => SetProperty(ref _levelColor, value); }
+        public bool HasLevelInfo { get => _hasLevelInfo; private set => SetProperty(ref _hasLevelInfo, value); }
 
         /// <summary>A set piece's set: name, how many pieces are worn, and each tier's skill bonuses
         /// (reached tiers highlighted).</summary>
@@ -352,13 +364,26 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
             {
                 ClassText = string.Join(", ", equip.AllowedClasses.Select(c => Localization.T($"class.{c}")));
                 ClassColor = character != null
-                    ? (equip.IsUsableBy(character) ? s_classCompatible : s_classIncompatible)
+                    ? (equip.FitsClass(character) ? s_classCompatible : s_classIncompatible)
                     : s_classMuted;
                 HasClassInfo = true;
             }
             else
             {
                 HasClassInfo = false;
+            }
+
+            if (item is EquipmentItem leveled && leveled.RequiredLevel > 0)
+            {
+                LevelText = Localization.T("pg.inventory.tooltip.required_level", leveled.RequiredLevel);
+                LevelColor = character != null
+                    ? (leveled.MeetsLevel(character) ? s_classCompatible : s_classIncompatible)
+                    : s_classMuted;
+                HasLevelInfo = true;
+            }
+            else
+            {
+                HasLevelInfo = false;
             }
         }
 

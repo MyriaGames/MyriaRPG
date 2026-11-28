@@ -97,9 +97,14 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         public void HandleEquipmentDrop(InventoryItemViewModel draggedItem, string slotType)
         {
             if (draggedItem?.Item is not EquipmentItem equipment) return;
-            if (!equipment.IsUsableBy(_character))
+            if (!equipment.FitsClass(_character))
             {
                 ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.wrong_class"));
+                return;
+            }
+            if (!equipment.MeetsLevel(_character))
+            {
+                ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.level_too_low", equipment.RequiredLevel));
                 return;
             }
             ExecuteEquip(equipment);
