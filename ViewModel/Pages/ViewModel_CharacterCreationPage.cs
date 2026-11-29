@@ -315,7 +315,7 @@ namespace Myria.Wpf.ViewModel.Pages
                 ValidationText = Localization.T("pg.character.create.validation.max_reached", UserAccount.MaxCharacters);
             else if (name.Length < 2)
                 ValidationText = Localization.T("pg.character.create.validation.name.short");
-            else if (name.Any(ch => !char.IsAsciiLetterOrDigit(ch) && ch != '_' && ch != '-'))   // ASCII only, like the server
+            else if (name.Any(ch => !char.IsLetterOrDigit(ch) && ch != '_' && ch != '-'))
                 ValidationText = Localization.T("pg.character.create.validation.name.invalid");
             else if (IsMultiplayer && _selectedRace == null)
                 ValidationText = Localization.T("pg.race_select.validation");
