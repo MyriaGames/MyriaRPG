@@ -61,6 +61,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                     var m = GroupMonsters[value];
                     OnMonsterSelected(m);
                     OnPropertyChanged(nameof(ActiveMonsterName));
+                    OnPropertyChanged(nameof(ActiveMonsterPortrait));
+                    OnPropertyChanged(nameof(HasMonsterPortrait));
                     OnPropertyChanged(nameof(EnemyHp));
                     OnPropertyChanged(nameof(EnemyHpMax));
                     OnPropertyChanged(nameof(EnemyLevel));
@@ -174,6 +176,15 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             _selectedMonsterIndex >= 0 && _selectedMonsterIndex < GroupMonsters.Count
                 ? GroupMonsters[_selectedMonsterIndex]
                 : null;
+
+        /// <summary>The fought monster's name key (what its portrait is found by).</summary>
+        protected virtual string ActiveMonsterKey => _isGroupCombat
+            ? (SelectedGroupMonster?.RawName ?? "")
+            : (_encounter?.Enemy.Name ?? "");
+
+        /// <summary>The fought monster's portrait (Services/GameArt), null without one - the HUD keeps its skull.</summary>
+        public System.Windows.Media.ImageSource? ActiveMonsterPortrait => Myria.Wpf.Services.GameArt.MonsterPortrait(ActiveMonsterKey);
+        public bool HasMonsterPortrait => ActiveMonsterPortrait != null;
 
         public virtual string ActiveMonsterName => _isGroupCombat
             ? LocalizationText.LocalizeMonsterName(SelectedGroupMonster?.RawName ?? "")
@@ -716,6 +727,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game
         protected void RaiseAll()
         {
             OnPropertyChanged(nameof(ActiveMonsterName));
+            OnPropertyChanged(nameof(ActiveMonsterPortrait));
+            OnPropertyChanged(nameof(HasMonsterPortrait));
             OnPropertyChanged(nameof(CharacterHp));
             OnPropertyChanged(nameof(CharacterHpMax));
             OnPropertyChanged(nameof(CharacterMp));

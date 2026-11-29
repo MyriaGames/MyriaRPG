@@ -49,6 +49,7 @@ namespace Myria.Wpf.ViewModel.Windows
         }
 
         public string Name => _skill.Name;
+        public string Id => _skill.Id;
         public string ClassName => _skill.ClassName;
         public string TypeText => _skill.TypeText;
         public string TargetText => _skill.TargetText;

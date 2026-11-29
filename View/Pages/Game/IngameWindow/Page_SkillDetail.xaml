@@ -28,12 +28,19 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
         <StackPanel>
 
-            <TextBlock Text="{Binding Name}"
-                       FontFamily="{StaticResource Font.Body}"
-                       FontSize="22"
-                       FontWeight="SemiBold"
-                       Foreground="{DynamicResource Brush.GoldSoft}"
-                       Margin="0,0,0,6"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Image Width="48" Height="48" Margin="0,0,10,0"
+                       Source="{Binding Id, Converter={StaticResource SkillIcon}}"
+                       Visibility="{Binding Id, Converter={StaticResource SkillIconVis}}"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Name}"
+                           FontFamily="{StaticResource Font.Body}"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource Brush.GoldSoft}"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                 <TextBlock Text="{Binding ClassName}"

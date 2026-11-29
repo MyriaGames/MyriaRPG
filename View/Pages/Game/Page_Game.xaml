@@ -654,8 +654,26 @@
                         BorderBrush="{DynamicResource Brush.Gold}" BorderThickness="1"
                         CornerRadius="4"
                         HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="☠" Foreground="{DynamicResource Brush.GoldSoft}" FontSize="20"
-                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Grid>
+                        <!-- the monster's portrait (painted art), the skull when it has none -->
+                        <Border CornerRadius="3" ClipToBounds="True" Margin="1"
+                                Visibility="{Binding CurrentFight.HasMonsterPortrait, Converter={StaticResource BoolToVis}, FallbackValue=Collapsed}">
+                            <Image Source="{Binding CurrentFight.ActiveMonsterPortrait}" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+                        <TextBlock Text="☠" Foreground="{DynamicResource Brush.GoldSoft}" FontSize="20"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentFight.HasMonsterPortrait}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
                 </Border>
             </Grid>
 

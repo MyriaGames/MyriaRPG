@@ -70,6 +70,9 @@
       which is empty under PublishSingleFile and throws ArgumentNullException.
     -->
     <Resource Include="Data\images\fantasy-group-adventurers.jpg" />
+    <!-- painted art (v0.3): item and skill icons, monster portraits - credits in Data\images\CREDITS.md -->
+    <Resource Include="Data\images\icons\**\*.png" />
+    <Resource Include="Data\images\portraits\**\*.jpg" />
     <Resource Include="Data\images\rooms\room.royas.main.jpg" />
     <Resource Include="Data\images\rooms\room.ceralith.east.jpg" />
     <Resource Include="Data\images\rooms\room.ceralith.outskirts.jpg" />

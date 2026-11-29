@@ -182,12 +182,18 @@
                                                     <ColumnDefinition Width="Auto"/>
                                                 </Grid.ColumnDefinitions>
 
-                                                <!-- Skill icon (green for healing, gold otherwise) -->
+                                                <!-- Skill icon (painted art; the glyph - green for healing - without one) -->
+                                                <Image Grid.Column="0" Width="38" Height="38"
+                                                       Source="{Binding Id, Converter={StaticResource SkillIcon}}"
+                                                       Visibility="{Binding Id, Converter={StaticResource SkillIconVis}}"
+                                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                                 <TextBlock x:Name="SkillIcon"
                                                            Grid.Column="0"
                                                            Text="✦"
                                                            Foreground="{DynamicResource Brush.Gold}"
                                                            FontSize="22"
+                                                           Visibility="{Binding Id, Converter={StaticResource SkillIconVis}, ConverterParameter=fallback}"
                                                            VerticalAlignment="Center"
                                                            HorizontalAlignment="Center"/>
 

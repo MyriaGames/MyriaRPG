@@ -27,6 +27,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game
         private bool   _serverFinished;
         private bool   _canActServer = false;
 
+        protected override string ActiveMonsterKey => _encounter?.Enemy.Name ?? _serverEnemyName;
+
         public override string ActiveMonsterName =>
             LocalizationText.LocalizeMonsterName(_encounter?.Enemy.Name ?? _serverEnemyName);
         public override int CharacterHp    => _encounter?.Character.CurrentHealth ?? _serverCharacterHp;

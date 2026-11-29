@@ -16,6 +16,10 @@ namespace Myria.Wpf.View.Selectors
                 if (string.IsNullOrWhiteSpace(itemId))
                     return element.TryFindResource("Icon.Default") as DataTemplate;
 
+                // painted icon first (Services/GameArt), then the vector icons
+                if (Myria.Wpf.Services.GameArt.ItemIconTemplate(itemId) is { } painted)
+                    return painted;
+
                 string resourceKey = $"Icon.{itemId}";
 
                 object resource = element.TryFindResource(resourceKey);

@@ -137,7 +137,13 @@
                                             </Border>
                                         </Button.ToolTip>
                                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Image Width="30" Height="30"
+                                                   Source="{Binding Skill.Id, Converter={StaticResource SkillIcon}}"
+                                                   Visibility="{Binding Skill.Id, Converter={StaticResource SkillIconVis}}"
+                                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                                   HorizontalAlignment="Center"/>
                                             <TextBlock Text="{Binding ButtonLabel}"
+                                                       Visibility="{Binding Skill.Id, Converter={StaticResource SkillIconVis}, ConverterParameter=fallback}"
                                                        FontFamily="{StaticResource Font.Body}" FontSize="11" FontWeight="Bold"
                                                        Foreground="{DynamicResource Brush.GoldSoft}"
                                                        HorizontalAlignment="Center"/>

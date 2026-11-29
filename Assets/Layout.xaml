@@ -1265,6 +1265,8 @@
     <DropShadowEffect x:Key="Effect.HudShadow"   BlurRadius="24" ShadowDepth="0" Opacity="0.75" Color="#000000"/>
 
     <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    <conv:SkillIconConverter x:Key="SkillIcon"/>
+    <conv:SkillIconVisibilityConverter x:Key="SkillIconVis"/>
     <conv:NotFriendToVisibilityConverter x:Key="NotFriendToVis"/>
 
     <!-- Gold-bordered dark RPG panel -->
