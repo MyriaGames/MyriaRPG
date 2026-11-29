@@ -33,6 +33,12 @@ public class GameArtTests
             "exploit_weakness", "flame_bolt", "frost_shard", "spark", "elemental_wave", "mana_barrier", "arcane_bolt", "mana_drain",
             "arcane_blast", "void_spike", "arcane_surge", "thorn_lash", "nature_bolt", "barkskin", "wind_gust", "natures_healing",
             "verdant_vigor", "dark_slash", "soul_drain", "dark_shield", "necrotic_strike", "shadow_veil",
+            // the three new skills per class (2026-11-29)
+            "bulwark", "judgement", "rallying_banner", "bloodletting", "whirlwind", "unbound_rage", "shield_bash", "sundering_strike",
+            "second_wind", "grave_pact", "dread_aura", "undying_will", "shadowstep", "garrote", "death_mark", "piercing_arrow",
+            "rain_of_arrows", "hawks_focus", "pack_howl", "bear_trap", "predators_strike", "purify", "sanctuary", "resurrection_prayer",
+            "arcane_missiles", "mana_shield", "singularity", "chain_lightning", "glacial_spike", "meteor", "entangling_roots",
+            "rejuvenation", "wrath_of_the_wild",
         };
         Assert.All(skills, id => Assert.Contains($"data/images/icons/skills/{id}.png", keys));
     }
