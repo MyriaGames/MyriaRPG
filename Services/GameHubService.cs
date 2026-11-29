@@ -19,6 +19,8 @@ namespace Myria.Wpf.Services
         /// <summary>The online connection is gone for good (first connect failed, or automatic
         /// reconnect gave up) while still logged in online.</summary>
         public static event Action? ConnectionLost;
+        /// <summary>True when the last failed connect was refused because this client is outdated (426).</summary>
+        public static bool LastFailureWasOutdated { get; private set; }
         public static event Action<string, string, string>? ChatMessageReceived; // sender, message, channel
         public static event Action<string>? CharacterEntered;
         public static event Action<string>? CharacterLeft;
@@ -92,6 +94,7 @@ namespace Myria.Wpf.Services
                     // (see ServerApiService.CreateHttpMessageHandler) instead of falling back
                     // to default TLS validation, which would reject it outright.
                     opts.HttpMessageHandlerFactory = _ => ServerApiService.CreateHttpMessageHandler();
+                    opts.Headers[ServerApiService.ClientVersionHeader] = ServerApiService.ClientVersion;
                 })
                 .WithAutomaticReconnect()
                 .Build();
@@ -251,8 +254,9 @@ namespace Myria.Wpf.Services
                 await _connection.StartAsync();
                 Dispatch(() => HubConnected?.Invoke());
             }
-            catch
+            catch (Exception ex)
             {
+                LastFailureWasOutdated = ex is System.Net.Http.HttpRequestException { StatusCode: (System.Net.HttpStatusCode)426 };
                 // Logged in online but the game server can't be reached: playing on offline would
                 // lose everything (see Closed above).
                 if (ReferenceEquals(_connection, thisConnection) && ServerApiService.Token is not null)

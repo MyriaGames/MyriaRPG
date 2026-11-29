@@ -140,6 +140,10 @@ namespace Myria.Wpf.ViewModel.Pages
                     case AuthResult.ServerError:
                         new Window_AppError("Login", ServerApiService.LastError ?? "Unknown error").ShowDialog();
                         break;
+                    case AuthResult.Outdated:
+                        System.Windows.MessageBox.Show(Localization.T("pg.game.outdated_message"), Localization.T("pg.game.outdated_title"),
+                            System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                        break;
                 }
             }
             finally

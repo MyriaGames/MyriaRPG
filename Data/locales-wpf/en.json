@@ -355,6 +355,8 @@
   "pg.game.version_mismatch_message": "This client's version doesn't match what the server currently accepts, so multiplayer features are unavailable. Your account and single-player progress are unaffected — please update to play online.",
   "pg.game.connection_lost_title": "Connection Lost",
   "pg.game.connection_lost_message": "The connection to the game server was lost. Your progress up to the last server save is kept. Please log in again.",
+  "pg.game.outdated_title": "Update Required",
+  "pg.game.outdated_message": "Your game is out of date. Close Myria and start it again - it installs the update when it starts.",
   "pg.game.player.propose_trade": "Propose Trade",
   "pg.trade.title": "Trade",
   "pg.trade.header": "Trading with {0}",

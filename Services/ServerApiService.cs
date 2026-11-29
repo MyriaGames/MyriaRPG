@@ -18,7 +18,7 @@ using System.Text.Json;
 
 namespace Myria.Wpf.Services
 {
-    public enum AuthResult { Success, InvalidCredentials, Conflict, ValidationError, ServerError }
+    public enum AuthResult { Success, InvalidCredentials, Conflict, ValidationError, ServerError, Outdated }
     public enum AccountUpdateResult { Success, InvalidCredentials, Conflict, ValidationError, RealmUnreachable, ServerError }
 
     public static partial class ServerApiService
@@ -86,7 +86,26 @@ namespace Myria.Wpf.Services
         /// certificate as every other request instead of falling back to default validation.</summary>
         public static HttpMessageHandler CreateHttpMessageHandler() => CreatePinnedHandler();
 
-        private static readonly HttpClient _http = new(CreatePinnedHandler());
+        private static readonly HttpClient _http = CreateClient();
+
+        // Every request says which client version it comes from: the servers refuse versions older
+        // than themselves with 426 (a client left running, or whose update failed, used to keep
+        // playing an old version against a newer server).
+        public const string ClientVersionHeader = "X-Myria-Client-Version";
+        public static string ClientVersion { get; } = ReadClientVersion();
+
+        private static string ReadClientVersion()
+        {
+            var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
+            return $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
+        }
+
+        private static HttpClient CreateClient()
+        {
+            var client = new HttpClient(CreatePinnedHandler());
+            client.DefaultRequestHeaders.Add(ClientVersionHeader, ClientVersion);
+            return client;
+        }
         private static readonly JsonSerializerOptions _jsonOpts = new() { PropertyNameCaseInsensitive = true };
 
         public static string? Token        { get; private set; }
@@ -108,6 +127,8 @@ namespace Myria.Wpf.Services
 
                 if (resp.StatusCode == HttpStatusCode.Unauthorized)
                     return AuthResult.InvalidCredentials;
+                if ((int)resp.StatusCode == 426)   // Upgrade Required: this client is older than the server
+                    return AuthResult.Outdated;
 
                 if (!resp.IsSuccessStatusCode)
                 {
@@ -136,6 +157,8 @@ namespace Myria.Wpf.Services
 
                 if (resp.StatusCode == HttpStatusCode.Conflict)
                     return AuthResult.Conflict;
+                if ((int)resp.StatusCode == 426)
+                    return AuthResult.Outdated;
 
                 if (resp.StatusCode == HttpStatusCode.BadRequest)
                 {
