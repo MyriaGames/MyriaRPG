@@ -68,7 +68,7 @@
   "pg.character.create.preview": "Vorschau",
   "pg.character.create.subtitle": "Wähle Rasse und Klasse für deinen Charakter.",
   "pg.character.create.validation.name.short": "Der Name muss mindestens 2 Zeichen lang sein.",
-  "pg.character.create.validation.name.invalid": "Der Name darf nur Buchstaben A-Z, Zahlen, '_' oder '-' enthalten (keine Umlaute oder Akzente).",
+  "pg.character.create.validation.name.invalid": "Der Name darf nur Buchstaben, Zahlen, '_' oder '-' enthalten.",
   "pg.character.create.validation.class.missing": "Bitte wähle eine Klasse.",
   "pg.character.create.validation.max_reached": "Du hast bereits die maximale Anzahl von {0} Charakteren auf diesem Konto.",
   "pg.inventory.title": "Inventar",
