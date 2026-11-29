@@ -120,6 +120,7 @@
   "pg.inventory.stat.mana": "Mana",
   "pg.inventory.wrong_class": "Deine Klasse kann diesen Gegenstand nicht ausrüsten.",
   "pg.inventory.level_too_low": "Du brauchst Level {0}, um diesen Gegenstand auszurüsten.",
+  "pg.inventory.level_too_low_use": "Du brauchst Level {0}, um diesen Gegenstand zu benutzen.",
   "pg.character.info.title": "Charakter",
   "pg.character.info.base": "Basiswerte",
   "pg.character.info.derived": "Abgeleitete Werte",

@@ -120,6 +120,7 @@
   "pg.inventory.stat.mana": "Mana",
   "pg.inventory.wrong_class": "Your class cannot equip this item.",
   "pg.inventory.level_too_low": "You need level {0} to equip this item.",
+  "pg.inventory.level_too_low_use": "You need level {0} to use this item.",
   "pg.character.info.title": "Character",
   "pg.character.info.base": "Base Stats",
   "pg.character.info.derived": "Derived Stats",

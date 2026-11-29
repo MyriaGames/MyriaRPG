@@ -154,6 +154,11 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         private void UseItem(InventoryItemViewModel itemViewModel)
         {
             if (itemViewModel?.Item is not ConsumableItem consumable) return;
+            if (!consumable.MeetsLevel(_character))
+            {
+                ShowNotification(Localization.T("pg.inventory.level_too_low_use", consumable.RequiredLevel));
+                return;
+            }
             ExecuteUse(consumable);
         }
 
@@ -379,6 +384,14 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
                     : s_classMuted;
                 HasLevelInfo = true;
             }
+            else if (item is ConsumableItem usable && usable.RequiredLevel > 1)
+            {
+                LevelText = Localization.T("pg.inventory.tooltip.required_level", usable.RequiredLevel);
+                LevelColor = character != null
+                    ? (usable.MeetsLevel(character) ? s_classCompatible : s_classIncompatible)
+                    : s_classMuted;
+                HasLevelInfo = true;
+            }
             else
             {
                 HasLevelInfo = false;
@@ -469,7 +482,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
                     ItemStats.Add(new StatLineViewModel($"{Localization.T("pg.inventory.stat.heal")}: {consumable.HealPercent:0.#}%", DefaultStatBrush));
                 else if (consumable.HealAmount > 0)
                     ItemStats.Add(new StatLineViewModel($"{Localization.T("pg.inventory.stat.heal")}: {consumable.HealAmount}", DefaultStatBrush));
-                if (consumable.ManaRestore > 0)
+                if (consumable.ManaPercent > 0)
+                    ItemStats.Add(new StatLineViewModel($"{Localization.T("pg.inventory.stat.mana")}: {consumable.ManaPercent:0.#}%", DefaultStatBrush));
+                else if (consumable.ManaRestore > 0)
                     ItemStats.Add(new StatLineViewModel($"{Localization.T("pg.inventory.stat.mana")}: {consumable.ManaRestore}", DefaultStatBrush));
                 if (ItemStats.Count == 0)
                     ItemStats.Add(new StatLineViewModel(Localization.T("pg.inventory.tooltip.no_effects"), DefaultStatBrush));

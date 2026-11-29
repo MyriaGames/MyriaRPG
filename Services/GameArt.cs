@@ -77,7 +77,7 @@ namespace Myria.Wpf.Services
                 return item switch
                 {
                     EquipmentItem e => GearIcon(e),
-                    ConsumableItem c when c.ManaRestore > 0 && c.HealAmount <= 0 && c.HealPercent <= 0 => "potionblue",
+                    ConsumableItem c when (c.ManaRestore > 0 || c.ManaPercent > 0) && c.HealAmount <= 0 && c.HealPercent <= 0 => "potionblue",
                     ConsumableItem c when c.HealAmount > 0 || c.HealPercent > 0 => "potionred",
                     InventoryExpansion => "bag",
                     _ => null,
