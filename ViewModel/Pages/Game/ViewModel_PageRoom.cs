@@ -293,7 +293,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             currentRoom = RoomService.GetRoomById(character.CurrentRoom.Id);
             RoomName = ResolveName(currentRoom);
             RoomDescription = ResolveDescription(currentRoom);
-            ImageSource = "/Data/images/rooms/" + currentRoom.Name + ".jpg";
+            ImageSource = Myria.Wpf.Services.RoomArt.ImageFor(currentRoom.Name);
 
             HasNpcs = currentRoom.Npcs != null && currentRoom.Npcs.Count > 0;
             Npcs.Clear();
@@ -479,7 +479,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             currentRoom = RoomService.GetRoomById(character.CurrentRoom.Id);
             RoomName        = ResolveName(currentRoom);
             RoomDescription = ResolveDescription(currentRoom);
-            ImageSource     = "/Data/images/rooms/" + currentRoom.Name + ".jpg";
+            ImageSource     = Myria.Wpf.Services.RoomArt.ImageFor(currentRoom.Name);
 
             Npcs.Clear();
             foreach (Npc npc in currentRoom.NpcRefs)
@@ -762,7 +762,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             character.CurrentRoomId = currentRoom.Id;
             RoomName = ResolveName(currentRoom);
             RoomDescription = ResolveDescription(currentRoom);
-            ImageSource = "/Data/images/rooms/" + currentRoom.Name + ".jpg";
+            ImageSource = Myria.Wpf.Services.RoomArt.ImageFor(currentRoom.Name);
             if (currentRoom.Npcs != null && currentRoom.Npcs.Count > 0)
             {
                 HasNpcs = currentRoom.Npcs.Count > 0;

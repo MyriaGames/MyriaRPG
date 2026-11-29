@@ -26,6 +26,15 @@ https://opengameart.org/content/rpg-fantasy-icons-portraits-monsters-heroes-vamp
 - License: **CC0** (public domain). No attribution is required; it is given anyway.
 - Changes: renamed after the monster ids they are used for.
 
+## Room picture of the Ashen Aerie (`rooms/place.ashen_aerie.jpg`)
+
+**Free Fantasy Backgrounds** by **The Outlander**, https://the-outlander.itch.io/free-fantasy-backgrounds
+
+- License: **CC0** ("You can use on any project, even commercially. Credit is not needed."). The page marks the pack as AI assisted.
+- Changes: scaled to 800x533 and saved as JPEG.
+
 ## Other images
 
-`fantasy-group-adventurers.jpg` and `rooms/` were in the project before these packs and are not covered here.
+`fantasy-group-adventurers.jpg` and the other `rooms/` pictures were in the project before these packs and are not
+covered here. Rooms without a picture of their own show the picture of their kind of place (`Services/RoomArt.cs`) -
+placeholders until the commissioned art arrives.

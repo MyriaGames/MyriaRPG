@@ -74,6 +74,7 @@
     <Resource Include="Data\images\icons\**\*.png" />
     <Resource Include="Data\images\portraits\**\*.jpg" />
     <Resource Include="Data\images\rooms\room.royas.main.jpg" />
+    <Resource Include="Data\images\rooms\place.ashen_aerie.jpg" />
     <Resource Include="Data\images\rooms\room.ceralith.east.jpg" />
     <Resource Include="Data\images\rooms\room.ceralith.outskirts.jpg" />
     <Resource Include="Data\images\rooms\room.cera.valley.jpg" />
