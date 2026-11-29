@@ -339,6 +339,8 @@
   "pg.game.force_logout_message": "Your account was logged in from another location. You have been disconnected.",
   "pg.game.connection_lost_title": "Connection Lost",
   "pg.game.connection_lost_message": "The connection to the game server was lost. Your progress up to the last server save is kept. Please log in again.",
+  "pg.game.outdated_title": "Update Required",
+  "pg.game.outdated_message": "Your game is out of date. Close Myria and start it again - it installs the update when it starts.",
   "pg.game.player.propose_trade": "Propose Trade",
   "pg.trade.title": "Trade",
   "pg.trade.header": "Trading with {0}",

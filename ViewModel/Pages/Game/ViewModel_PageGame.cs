@@ -661,7 +661,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             MainWindow.Instance.npcWindow.Visibility = Visibility.Hidden;
             MainWindow.Instance.tradeWindow.Visibility = Visibility.Hidden;
             MessageBox.Show(
-                Myria.Lib.Core.Systems.Localization.T("pg.game.connection_lost_message"),
+                Myria.Lib.Core.Systems.Localization.T(GameHubService.LastFailureWasOutdated
+                    ? "pg.game.outdated_message" : "pg.game.connection_lost_message"),
                 Myria.Lib.Core.Systems.Localization.T("pg.game.connection_lost_title"),
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
