@@ -198,20 +198,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                 string.Equals(c.Name, character.Name, StringComparison.OrdinalIgnoreCase));
             if (myState == null) return;
 
-            // Server already granted this loot to its own session Character
-            // (GroupCombatEncounter.HandleMonsterDeath) - mirror it onto the client's Character too,
-            // same reasoning as the solo-combat path in ApplyCombatTurnResult. Only the single living
-            // recipient of a given kill has entries here, so this is a no-op for everyone else in
-            // the party.
-            if (myState.LootItemIds is { Count: > 0 })
-            {
-                foreach (var itemId in myState.LootItemIds)
-                {
-                    var drop = ItemFactory.CreateItem(itemId);
-                    if (drop != null)
-                        character.Inventory.AddItem(drop, character, "combat");
-                }
-            }
+            // Loot is not added here: the server sends CharacterUpdated (inventory) before
+            // GroupCombatFinished, so the bag already holds the drops. Adding LootItemIds again
+            // duplicated every drop on the client until the next inventory push.
 
             if (myState.XpGained <= 0 && myState.RookieBonusXp <= 0) return;
 
@@ -356,16 +345,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                     _ = SyncCharacterProgressAsync();
                     _ = SyncQuestProgressAsync();
 
-                    // Server already granted this loot to its own session Character (CombatEncounter.
-                    // FinishCharacterWon) - mirror it onto the client's Character too, otherwise the
-                    // drop never appears in the inventory UI or log until the next relog re-fetches
-                    // the server's copy.
-                    foreach (var itemId in result.LootItemIds)
-                    {
-                        var drop = ItemFactory.CreateItem(itemId);
-                        if (drop != null)
-                            character.Inventory.AddItem(drop, character, "combat");
-                    }
+                    // Loot arrives with the CharacterUpdated push the server sends before this
+                    // result; adding LootItemIds here again duplicated it.
 
                     ViewModel_PageRoom.WriteLog(
                         $"{LocalizationText.LocalizeMonsterName(_serverEnemyName)} {Localization.T("msg.fight.won")}");

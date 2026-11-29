@@ -79,12 +79,9 @@ namespace Myria.Wpf.ViewModel.UserControls.IngameWindow
                 return;
             }
 
-            if (ItemFactory.TryCreateItem(item.Id, out var purchased) && purchased != null)
-            {
-                purchased.StackSize = result.Quantity;
-                _character.Inventory.AddItem(purchased, _character);
-            }
-            _character.Money.TrySpend(result.TotalCost);
+            // The server already pushed CharacterUpdated (inventory + money) before returning, so
+            // the bag and purse are up to date. Adding the item / spending the gold here again
+            // applied every purchase twice.
             CharacterMoney = (int)_character.Money.Balance.BronzeTotal;
             StatusMessage = Localization.T("npc.shop.buySuccess", result.Quantity, item.Name);
             BuyQuantity = 1;

@@ -270,7 +270,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
                     "insufficient_gold"  => "You don't have enough gold.",
                     "insufficient_stock" => "Not enough stock for that quantity.",
                     "shop_closed"        => "That shop is no longer open.",
-                    "no_listing"         => "That item is no longer available.",
+                    "seller_full"        => "The seller's purse can't hold that much gold right now.",
+                    "no_listing"       => "That item is no longer available.",
                     "item_unavailable"   => "That item can't be created right now.",
                     _                    => "Purchase failed."
                 };

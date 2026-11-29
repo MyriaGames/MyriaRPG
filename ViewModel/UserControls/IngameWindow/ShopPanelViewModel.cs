@@ -245,6 +245,9 @@ namespace Myria.Wpf.ViewModel.UserControls.IngameWindow
             HideShopTooltipCommand   = new RelayCommand(HideShopTooltip);
 
             _character.Inventory.ItemSold += OnItemSold;
+            // Online, sell/buy results arrive as a server push (Money.SetBalance), which raises
+            // BalanceChanged but not ItemSold - without this the shown gold went stale.
+            _character.Money.BalanceChanged += (_, _) => CharacterMoney = (int)_character.Money.Balance.BronzeTotal;
 
             LoadShopStock();
         }

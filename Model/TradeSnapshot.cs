@@ -9,10 +9,4 @@ namespace Myria.Wpf.Model
         long TheirGold,
         bool ImReady,
         bool TheyAreReady);
-
-    public record TradeCompletedResult(
-        List<TradeItem> ReceivedItems,
-        List<TradeItem> GivenItems,
-        long GoldSpent,
-        long GoldReceived);
 }

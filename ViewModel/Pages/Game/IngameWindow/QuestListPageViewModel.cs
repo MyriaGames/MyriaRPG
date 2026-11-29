@@ -350,6 +350,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             if (active == null || active.Status != QuestStatus.Completed) return;
             if (!active.IsRepeatable) return;                   // non-repeatables must be returned at the NPC
             if (!HasBeenCompletedBefore(active.Id)) return;     // first run must also go through the NPC
+            if (!active.CanReceiveRewards(_character)) return;  // rewards that don't fit would be lost
 
             active.GrantRewards(_character);
 

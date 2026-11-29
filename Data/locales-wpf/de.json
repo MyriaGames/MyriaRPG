@@ -337,6 +337,8 @@
   "pg.game.chat.send": "Senden",
   "pg.game.force_logout_title": "Sitzung beendet",
   "pg.game.force_logout_message": "Ihr Konto wurde von einem anderen Ort aus angemeldet. Sie wurden getrennt.",
+  "pg.game.connection_lost_title": "Verbindung verloren",
+  "pg.game.connection_lost_message": "Die Verbindung zum Spielserver wurde unterbrochen. Dein Fortschritt bis zur letzten Speicherung auf dem Server bleibt erhalten. Bitte melde dich erneut an.",
   "pg.game.player.propose_trade": "Handel vorschlagen",
   "pg.trade.title": "Handel",
   "pg.trade.header": "Handel mit {0}",

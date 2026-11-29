@@ -24,6 +24,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
             _character = character ?? throw new ArgumentNullException(nameof(character));
             _character.Inventory.ItemReceived += (s, e) => UpdateMoneyDisplay();
             _character.Inventory.ItemSold += (s, e) => UpdateMoneyDisplay();
+            // Server pushes (online sell/buy/trade) change the balance via SetBalance, which only
+            // raises BalanceChanged.
+            _character.Money.BalanceChanged += (_, _) => UpdateMoneyDisplay();
             UpdateMoneyDisplay();
         }
 

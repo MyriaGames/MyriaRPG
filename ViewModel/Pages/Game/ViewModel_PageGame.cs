@@ -574,6 +574,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                 GameEvents.RoomEntered += OnRoomEnteredForShopGate;
 
                 GameHubService.ForceLoggedOut          += OnForceLoggedOut;
+                GameHubService.ConnectionLost          += OnConnectionLost;
                 GameHubService.ChatMessageReceived     += OnChatMessage;
                 GameHubService.PartyInviteReceived     += OnPartyInvite;
                 GameHubService.PartyUpdated            += OnPartyUpdated;
@@ -622,6 +623,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             GameEvents.RoomEntered -= OnRoomEnteredForShopGate;
 
             GameHubService.ForceLoggedOut          -= OnForceLoggedOut;
+            GameHubService.ConnectionLost          -= OnConnectionLost;
             GameHubService.ChatMessageReceived     -= OnChatMessage;
             GameHubService.PartyInviteReceived     -= OnPartyInvite;
             GameHubService.PartyUpdated            -= OnPartyUpdated;
@@ -645,6 +647,23 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             try { await GameHubService.ConnectAsync(); }
             catch { /* fall back to the offline room ViewModel if the connection attempt fails */ }
             Navigation.Current.Navigate(Nav.Room);
+        }
+
+        private async void OnConnectionLost()
+        {
+            if (!Navigation.Current.IsInGame) return;
+            await GameHubService.DisconnectAsync();
+            ServerApiService.ClearToken();
+            Navigation.Current.SetGameState(false);
+            Navigation.Current.SetFightState(false);
+            Navigation.Current.Navigate(Nav.Startup);
+            MainWindow.Instance.playerMenuWindow.Visibility = Visibility.Hidden;
+            MainWindow.Instance.npcWindow.Visibility = Visibility.Hidden;
+            MainWindow.Instance.tradeWindow.Visibility = Visibility.Hidden;
+            MessageBox.Show(
+                Myria.Lib.Core.Systems.Localization.T("pg.game.connection_lost_message"),
+                Myria.Lib.Core.Systems.Localization.T("pg.game.connection_lost_title"),
+                MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         private async void OnForceLoggedOut()

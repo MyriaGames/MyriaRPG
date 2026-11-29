@@ -179,10 +179,11 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             TheyAreReady  = snap.TheyAreReady;
         }
 
-        private void OnCompleted(TradeCompletedResult result)
+        // Inventory and gold were already updated by the server push (CharacterUpdated) that
+        // precedes TradeCompleted - nothing to mirror here.
+        private void OnCompleted()
         {
             Unsubscribe();
-            ApplyResult(result);
             Application.Current.Dispatcher.Invoke(() => ShowResult(Loc.T("pg.trade.completed"), closeWindow: true));
         }
 
@@ -201,39 +202,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
                     MainWindow.Instance.tradeWindow.Visibility = Visibility.Hidden;
             };
             _resultTimer.Start();
-        }
-
-        // Mirrors what the server already did to its own copy of this character — the
-        // "TradeCompleted" event previously carried no data, so the client never reflected
-        // the trade in the player's actual inventory/gold even though the server had.
-        private static void ApplyResult(TradeCompletedResult result)
-        {
-            var character = UserAccountService.CurrentCharacter;
-
-            foreach (var given in result.GivenItems)
-            {
-                int remaining = given.Quantity;
-                foreach (var stack in character.Inventory.Items.Where(i => i.Id == given.ItemId).ToList())
-                {
-                    if (remaining <= 0) break;
-                    int take = Math.Min(stack.StackSize, remaining);
-                    stack.StackSize -= take;
-                    remaining -= take;
-                    if (stack.StackSize <= 0) character.Inventory.RemoveItem(stack);
-                }
-            }
-
-            foreach (var received in result.ReceivedItems)
-            {
-                if (ItemFactory.TryCreateItem(received.ItemId, out var item) && item != null)
-                {
-                    item.StackSize = received.Quantity;
-                    character.Inventory.AddItem(item, character);
-                }
-            }
-
-            if (result.GoldSpent > 0)    character.Money.TrySpend(result.GoldSpent);
-            if (result.GoldReceived > 0) character.Money.TryAdd(result.GoldReceived);
         }
 
         private void OnCancelled(string reason)
