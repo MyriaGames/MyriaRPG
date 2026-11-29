@@ -352,6 +352,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             if (!HasBeenCompletedBefore(active.Id)) return;     // first run must also go through the NPC
             if (!active.CanReceiveRewards(_character)) return;  // rewards that don't fit would be lost
 
+            QuestManager.ConsumeRequiredItems(_character, active);
             active.GrantRewards(_character);
 
             if (active.IsRepeatable)

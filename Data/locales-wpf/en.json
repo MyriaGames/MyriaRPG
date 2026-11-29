@@ -68,7 +68,7 @@
   "pg.character.create.preview": "Preview",
   "pg.character.create.subtitle": "Choose a race and class for your character.",
   "pg.character.create.validation.name.short": "Name must be at least 2 characters.",
-  "pg.character.create.validation.name.invalid": "Name may only contain letters, numbers, '_' or '-'.",
+  "pg.character.create.validation.name.invalid": "Name may only contain letters A-Z, numbers, '_' or '-' (no accents).",
   "pg.character.create.validation.class.missing": "Please choose a class.",
   "pg.character.create.validation.max_reached": "You already have the maximum of {0} characters on this account.",
   "pg.inventory.title": "Inventory",

@@ -116,6 +116,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.NpcInteraction
                 var active = _character.ActiveQuests.FirstOrDefault(q => q.Id == _quest.Id);
                 if (active == null) { _goBack(); return; }
 
+                QuestManager.ConsumeRequiredItems(_character, active);   // delivered items leave the bag
                 active.GrantRewards(_character); // includes J9/J10 job rewards via Quest.GrantRewards
 
                 if (active.IsRepeatable)
