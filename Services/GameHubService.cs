@@ -322,6 +322,20 @@ namespace Myria.Wpf.Services
                 try { await _connection.InvokeAsync("AddTradeItem", itemId, quantity); } catch { }
         }
 
+        // Offers exactly this piece (same id, upgrade level and quality) - by id the server can only
+        // guess which of several same-id pieces is meant.
+        public static async Task AddTradeItemInstanceAsync(string itemId, int quantity, int upgradeLevel, float craftQuality)
+        {
+            if (_connection?.State == HubConnectionState.Connected)
+                try { await _connection.InvokeAsync("AddTradeItemInstance", itemId, quantity, upgradeLevel, craftQuality); } catch { }
+        }
+
+        public static async Task RemoveTradeItemInstanceAsync(string itemId, int upgradeLevel, float craftQuality)
+        {
+            if (_connection?.State == HubConnectionState.Connected)
+                try { await _connection.InvokeAsync("RemoveTradeItemInstance", itemId, upgradeLevel, craftQuality); } catch { }
+        }
+
         public static async Task RemoveTradeItemAsync(string itemId)
         {
             if (_connection?.State == HubConnectionState.Connected)
@@ -417,30 +431,32 @@ namespace Myria.Wpf.Services
             return new();
         }
 
-        public static async Task<bool> DepositShopItemAsync(string itemId, int quantity)
+        // Shop calls name the exact piece (id + upgrade level + craft quality): stored rows keep
+        // the upgrade state, and same-id pieces at different levels are separate rows.
+        public static async Task<bool> DepositShopItemAsync(string itemId, int quantity, int upgradeLevel = 0, float craftQuality = 1f)
         {
             if (_connection?.State == HubConnectionState.Connected)
-                try { return await _connection.InvokeAsync<bool>("DepositShopItem", itemId, quantity); } catch { }
+                try { return await _connection.InvokeAsync<bool>("DepositShopItemInstance", itemId, quantity, upgradeLevel, craftQuality); } catch { }
             return false;
         }
 
-        public static async Task<int> WithdrawShopItemAsync(string itemId, int quantity)
+        public static async Task<int> WithdrawShopItemAsync(string itemId, int quantity, int upgradeLevel = 0, float craftQuality = 1f)
         {
             if (_connection?.State == HubConnectionState.Connected)
-                try { return await _connection.InvokeAsync<int>("WithdrawShopItem", itemId, quantity); } catch { }
+                try { return await _connection.InvokeAsync<int>("WithdrawShopItemInstance", itemId, quantity, upgradeLevel, craftQuality); } catch { }
             return 0;
         }
 
-        public static async Task SetShopItemPriceAsync(string itemId, long price)
+        public static async Task SetShopItemPriceAsync(string itemId, long price, int upgradeLevel = 0, float craftQuality = 1f)
         {
             if (_connection?.State == HubConnectionState.Connected)
-                try { await _connection.InvokeAsync("SetShopItemPrice", itemId, price); } catch { }
+                try { await _connection.InvokeAsync("SetShopItemPriceInstance", itemId, price, upgradeLevel, craftQuality); } catch { }
         }
 
-        public static async Task UnlistShopItemAsync(string itemId)
+        public static async Task UnlistShopItemAsync(string itemId, int upgradeLevel = 0, float craftQuality = 1f)
         {
             if (_connection?.State == HubConnectionState.Connected)
-                try { await _connection.InvokeAsync("UnlistShopItem", itemId); } catch { }
+                try { await _connection.InvokeAsync("UnlistShopItemInstance", itemId, upgradeLevel, craftQuality); } catch { }
         }
 
         public static async Task<List<ShopListingVm>> BrowseShopAsync(string ownerName)
@@ -450,10 +466,10 @@ namespace Myria.Wpf.Services
             return new();
         }
 
-        public static async Task BuyFromShopAsync(string ownerName, string itemId, int qty)
+        public static async Task BuyFromShopAsync(string ownerName, string itemId, int qty, int upgradeLevel = 0, float craftQuality = 1f)
         {
             if (_connection?.State == HubConnectionState.Connected)
-                try { await _connection.InvokeAsync("BuyFromShop", ownerName, itemId, qty); } catch { }
+                try { await _connection.InvokeAsync("BuyFromShopInstance", ownerName, itemId, qty, upgradeLevel, craftQuality); } catch { }
         }
 
         // ── Session ───────────────────────────────────────────────────────────

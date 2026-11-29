@@ -18,7 +18,11 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         public InventoryItemViewModel InventoryItem { get; }
         public int Quantity { get; set; }
         public string ItemId => InventoryItem.Item.Id;
-        public string DisplayName => Myria.Lib.Core.Systems.Localization.T(InventoryItem.Item.Name);
+        public int UpgradeLevel => (InventoryItem.Item as Myria.Lib.Core.Entities.Items.EquipmentItem)?.UpgradeLevel ?? 0;
+        public float CraftQuality => (InventoryItem.Item as Myria.Lib.Core.Entities.Items.EquipmentItem)?.CraftQuality ?? 1f;
+        public string DisplayName => UpgradeLevel > 0
+            ? $"{Myria.Lib.Core.Systems.Localization.T(InventoryItem.Item.Name)} +{UpgradeLevel}"
+            : Myria.Lib.Core.Systems.Localization.T(InventoryItem.Item.Name);
 
         public DepositStagingItemVm(InventoryItemViewModel item, int quantity)
         {
@@ -331,7 +335,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
 
             foreach (var staged in toProcess)
             {
-                bool ok = await GameHubService.DepositShopItemAsync(staged.ItemId, staged.Quantity);
+                bool ok = await GameHubService.DepositShopItemAsync(staged.ItemId, staged.Quantity, staged.UpgradeLevel, staged.CraftQuality);
                 if (!ok)
                 {
                     failed++;
@@ -358,31 +362,32 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             if (SelectedListing is null) return;
             if (!int.TryParse(WithdrawQty, out int qty) || qty <= 0) return;
 
-            string itemId = SelectedListing.ItemId;
+            var listing = SelectedListing;
+            string itemId = listing.ItemId;
             // No local inventory mirroring needed - a successful withdrawal makes the server
             // also push a generic CharacterUpdated(inventory) patch (see DepositSelectedAsync).
-            await GameHubService.WithdrawShopItemAsync(itemId, qty);
+            await GameHubService.WithdrawShopItemAsync(itemId, qty, listing.UpgradeLevel, listing.CraftQuality);
         }
 
         private void SetPrice()
         {
             if (SelectedListing is null) return;
             if (!long.TryParse(Price, out long price) || price <= 0) return;
-            _ = GameHubService.SetShopItemPriceAsync(SelectedListing.ItemId, price);
+            _ = GameHubService.SetShopItemPriceAsync(SelectedListing.ItemId, price, SelectedListing.UpgradeLevel, SelectedListing.CraftQuality);
             Price = "";
         }
 
         private void Unlist()
         {
             if (SelectedListing is null) return;
-            _ = GameHubService.UnlistShopItemAsync(SelectedListing.ItemId);
+            _ = GameHubService.UnlistShopItemAsync(SelectedListing.ItemId, SelectedListing.UpgradeLevel, SelectedListing.CraftQuality);
         }
 
         private void Buy()
         {
             if (SelectedListing is null) return;
             if (!int.TryParse(BuyQty, out int qty) || qty <= 0) return;
-            _ = GameHubService.BuyFromShopAsync(OwnerName, SelectedListing.ItemId, qty);
+            _ = GameHubService.BuyFromShopAsync(OwnerName, SelectedListing.ItemId, qty, SelectedListing.UpgradeLevel, SelectedListing.CraftQuality);
         }
 
         private void Close()
