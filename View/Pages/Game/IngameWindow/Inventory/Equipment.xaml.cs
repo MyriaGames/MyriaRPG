@@ -38,19 +38,8 @@ namespace Myria.Wpf.View.Pages.Game.IngameWindow.Inventory
             if (e.Data.GetData(typeof(InventoryItemViewModel)) is not InventoryItemViewModel itemViewModel) return;
             if (sender is not ContentControl control) return;
 
-            // EquipmentType is now a string-constant set, not an enum — null is the natural
-            // "no match" sentinel instead of the old (EquipmentType)(-1) int cast.
-            string? slotType = control.Name switch
-            {
-                "WeaponSlot"    => EquipmentType.Weapon,
-                "ArmorSlot"     => EquipmentType.Armor,
-                "AccessorySlot" => EquipmentType.Accessory,
-                _               => null
-            };
-
-            if (slotType == null) return;
-
-            _viewModel.HandleEquipmentDrop(itemViewModel, slotType);
+            if (control.DataContext is not EquipmentSlotViewModel slot) return;
+            _viewModel.HandleEquipmentDrop(itemViewModel, slot.SlotType);
             e.Handled = true;
         }
 
@@ -60,7 +49,9 @@ namespace Myria.Wpf.View.Pages.Game.IngameWindow.Inventory
                 && slotViewModel.Item != null)
             {
                 ItemTooltipPopup.PlacementTarget = control;
-                bool flipLeft = control.Name == "AccessorySlot";
+                // slots on the right half of the panel show the tooltip to their left
+                var origin = control.TranslatePoint(new Point(0, 0), this);
+                bool flipLeft = origin.X > ActualWidth / 2;
                 ItemTooltipPopup.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
                 {
                     double x = flipLeft ? -popupSize.Width : targetSize.Width;

@@ -229,8 +229,8 @@
                                                                FontSize="11"
                                                                Margin="0,4,0,0">
                                                         <Run Text="{Binding StatToScaleFrom, Mode=OneWay}"/>
-                                                        <Run Text=" ×"/>
-                                                        <Run Text="{Binding ScalingFactor, StringFormat=F2, Mode=OneWay}"
+                                                        <Run Text=" "/>
+                                                        <Run Text="{Binding PowerText, Mode=OneWay}"
                                                              Foreground="{DynamicResource Brush.GoldSoft}"/>
                                                     </TextBlock>
                                                 </StackPanel>

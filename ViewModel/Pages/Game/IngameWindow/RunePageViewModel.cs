@@ -127,9 +127,10 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             BaseName        = baseDef?.Name ?? rune.BaseRuneId;
             Description     = rune.ResolvedSkill?.Description ?? baseDef?.Description ?? string.Empty;
             ManaCost        = rune.ResolvedSkill?.ManaCost ?? baseDef?.BaseManaCost ?? 0;
-            ScalingFactor   = rune.ResolvedSkill?.ScalingFactor ?? baseDef?.BaseScalingFactor ?? 0f;
-            StatToScaleFrom = rune.ResolvedSkill?.StatToScaleFrom ?? baseDef?.StatToScaleFrom ?? "MATK";
             IsHealing       = rune.ResolvedSkill?.IsHealing ?? baseDef?.IsHealing ?? false;
+            Power           = IsHealing ? rune.ResolvedSkill?.Heal ?? baseDef?.BaseHeal ?? 0f
+                                        : rune.ResolvedSkill?.Damage ?? baseDef?.BaseDamage ?? 0f;
+            StatToScaleFrom = rune.ResolvedSkill?.StatToScaleFrom ?? baseDef?.StatToScaleFrom ?? "MATK";
             WordCount       = rune.AddedWordIds.Count;
 
             AddedWordDisplays = rune.AddedWordIds
@@ -144,7 +145,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         public string BaseName { get; }
         public string Description { get; }
         public int ManaCost { get; }
-        public float ScalingFactor { get; }
+        /// <summary>The rune's Damage (added to the attack) or, for healing runes, its Heal.</summary>
+        public float Power { get; }
+        public string PowerText => IsHealing ? $"heal {Power:0}" : $"+{Power:0}";
         public string StatToScaleFrom { get; }
         public bool IsHealing { get; }
         public int WordCount { get; }

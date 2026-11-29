@@ -194,7 +194,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             OnPropertyChanged(nameof(TimingText));
         }
 
-        public float ScalingFactor => _skill.ScalingFactor;
+        public float Damage => _skill.Damage;
+        public float Heal => _skill.Heal;
         public string StatToScaleFrom => _skill.StatToScaleFrom;
     }
 

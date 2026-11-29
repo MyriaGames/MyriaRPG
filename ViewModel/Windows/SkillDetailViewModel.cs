@@ -57,7 +57,10 @@ namespace Myria.Wpf.ViewModel.Windows
         public int MinLevel => _skill.MinLevel;
         public bool IsHealing => _skill.IsHealing;
         public string TimingText => _effectiveSkill.TimingText;
-        public string ScalingText => $"{_effectiveSkill.ScalingFactor:0.##} × {_effectiveSkill.StatToScaleFrom}";
+        /// <summary>Damage (added to the attack value) or heal at the skill's current level, upgrades and set.</summary>
+        public string ScalingText => _effectiveSkill.IsHealing
+            ? $"Heal {_effectiveSkill.Heal:0}"
+            : $"{_effectiveSkill.StatToScaleFrom} + {_effectiveSkill.Damage:0} damage";
 
         /// <summary>What this skill actually *does* beyond its raw numbers - poison, stun,
         /// lifesteal, etc, including any effect a purchased upgrade has newly granted. Rebuilt every
@@ -113,7 +116,7 @@ namespace Myria.Wpf.ViewModel.Windows
             {
                 var s = _baseSkill == null ? null : SkillLevelingService.ResolveEffectiveSkill(_character, _baseSkill);
                 if (s?.LastingBuff is not { } b) return "";
-                return $"+{b.HpPercent * s.ScalingFactor * 100:0.#}% max HP, +{b.MpPercent * s.ScalingFactor * 100:0.#}% max MP for {b.DurationMinutes} minutes";
+                return $"+{b.HpPercent * 100:0.#}% max HP, +{b.MpPercent * 100:0.#}% max MP for {b.DurationMinutes} minutes";
             }
         }
         public ObservableCollection<string> CastTargets { get; } = new();

@@ -622,6 +622,15 @@ namespace Myria.Wpf.Services
             return new EquipItemResult(false, "Not connected.");
         }
 
+        /// <summary>Equips exactly this item into a chosen slot (e.g. one of the six ring slots).</summary>
+        public static async Task<EquipItemResult> EquipItemToSlotAsync(EquipmentItem item, string slotKey)
+        {
+            if (_connection?.State == HubConnectionState.Connected)
+                try { return await _connection.InvokeAsync<EquipItemResult>("EquipItemToSlot", item.Id, item.UpgradeLevel, item.CraftQuality, slotKey); }
+                catch (Exception ex) { return new EquipItemResult(false, ex.Message); }
+            return new EquipItemResult(false, "Not connected.");
+        }
+
         /// <summary>Mirrors client-side class switching onto the server's session character
         /// (see GameHub.ChangeClass).</summary>
         public static async Task<bool> ChangeClassAsync(string cls)

@@ -61,7 +61,7 @@
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
-                <TextBlock Text="Scaling: " Foreground="{DynamicResource Brush.SecondaryText}"/>
+                <TextBlock Text="Power: " Foreground="{DynamicResource Brush.SecondaryText}"/>
                 <TextBlock Text="{Binding ScalingText}" Foreground="{DynamicResource Brush.Foreground}"/>
             </StackPanel>
 

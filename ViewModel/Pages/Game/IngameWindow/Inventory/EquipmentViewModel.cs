@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -11,8 +12,8 @@ using Myria.Wpf.ViewModel;
 namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
 {
     /// <summary>
-    /// ViewModel for the equipment slot panel (weapon, armor, accessory).
-    /// Handles equip/unequip and drag-drop onto equipment slots.
+    /// ViewModel for the equipment panel (v0.3 revamp: every slot - weapons, armor pieces, six rings,
+    /// the amulet and the three tools). Handles equip/unequip and drag-drop onto a slot.
     /// Subscribes to player.Inventory.ItemReceived so it stays in sync when
     /// InventoryGridViewModel makes changes to the shared player state.
     /// </summary>
@@ -20,12 +21,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
     {
         protected readonly Character _character;
         private string _equipmentTitle;
-        private string _weaponHint;
-        private string _armorHint;
-        private string _accessoryHint;
-        private EquipmentSlotViewModel _weaponSlot;
-        private EquipmentSlotViewModel _armorSlot;
-        private EquipmentSlotViewModel _accessorySlot;
         private ItemTooltipViewModel _currentTooltip;
         private bool _isTooltipVisible;
         private string? _notificationMessage;
@@ -34,18 +29,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         [LocalizedKey("pg.inventory.equipment.title")]
         public string EquipmentTitle { get => _equipmentTitle; set => SetProperty(ref _equipmentTitle, value); }
 
-        [LocalizedKey("pg.inventory.slot.weapon")]
-        public string WeaponHint { get => _weaponHint; set => SetProperty(ref _weaponHint, value); }
-
-        [LocalizedKey("pg.inventory.slot.armor")]
-        public string ArmorHint { get => _armorHint; set => SetProperty(ref _armorHint, value); }
-
-        [LocalizedKey("pg.inventory.slot.accessory")]
-        public string AccessoryHint { get => _accessoryHint; set => SetProperty(ref _accessoryHint, value); }
-
-        public EquipmentSlotViewModel WeaponSlot { get => _weaponSlot; set => SetProperty(ref _weaponSlot, value); }
-        public EquipmentSlotViewModel ArmorSlot { get => _armorSlot; set => SetProperty(ref _armorSlot, value); }
-        public EquipmentSlotViewModel AccessorySlot { get => _accessorySlot; set => SetProperty(ref _accessorySlot, value); }
+        /// <summary>Every slot, in display order (EquipmentType.AllSlots).</summary>
+        public ObservableCollection<EquipmentSlotViewModel> Slots { get; } = new();
 
         public ItemTooltipViewModel CurrentTooltip { get => _currentTooltip; set => SetProperty(ref _currentTooltip, value); }
         public bool IsTooltipVisible { get => _isTooltipVisible; set => SetProperty(ref _isTooltipVisible, value); }
@@ -70,9 +55,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
         public EquipmentViewModel(Character character)
         {
             _character = character ?? throw new ArgumentNullException(nameof(character));
-            _weaponSlot = new EquipmentSlotViewModel(EquipmentType.Weapon);
-            _armorSlot = new EquipmentSlotViewModel(EquipmentType.Armor);
-            _accessorySlot = new EquipmentSlotViewModel(EquipmentType.Accessory);
+            foreach (var slot in EquipmentType.AllSlots)
+                Slots.Add(new EquipmentSlotViewModel(slot));
             _currentTooltip = new ItemTooltipViewModel();
 
             UnequipItemCommand = new RelayCommand<EquipmentSlotViewModel>(UnequipItem);
@@ -87,13 +71,19 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
             RefreshEquipmentSlots();
         }
 
-        public void RefreshEquipmentSlots()
+        protected override void OnLanguageChanged(object? sender, EventArgs e)
         {
-            WeaponSlot.Item = _character.WeaponSlot;
-            ArmorSlot.Item = _character.ArmorSlot;
-            AccessorySlot.Item = _character.AccessorySlot;
+            base.OnLanguageChanged(sender, e);
+            foreach (var slot in Slots) slot.RefreshHint();
         }
 
+        public void RefreshEquipmentSlots()
+        {
+            foreach (var slot in Slots)
+                slot.Item = _character.InSlot(slot.SlotType)!;
+        }
+
+        /// <summary>An item dropped onto <paramref name="slotType"/> (a slot key): equipped there if it fits.</summary>
         public void HandleEquipmentDrop(InventoryItemViewModel draggedItem, string slotType)
         {
             if (draggedItem?.Item is not EquipmentItem equipment) return;
@@ -107,12 +97,18 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
                 ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.level_too_low", equipment.RequiredLevel));
                 return;
             }
-            ExecuteEquip(equipment);
+            if (!EquipmentType.SlotsFor(equipment.SlotType, equipment.ToolType).Contains(slotType, StringComparer.OrdinalIgnoreCase))
+            {
+                ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.wrong_slot"));
+                return;
+            }
+            ExecuteEquip(equipment, slotType);
         }
 
-        protected virtual void ExecuteEquip(EquipmentItem equipment)
+        protected virtual void ExecuteEquip(EquipmentItem equipment, string slotType)
         {
-            _character.Inventory.SwapEquipment(equipment, _character, out _);
+            if (!_character.Inventory.SwapEquipment(equipment, _character, slotType, out var reason) && reason != null)
+                ShowNotification(reason);
             RefreshEquipmentSlots();
         }
 
@@ -124,9 +120,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
 
         protected virtual void ExecuteUnequip(EquipmentItem item, string slotType)
         {
-            // Delegates to Inventory.UnequipSlot — the same method the multiplayer server now
-            // calls (GameHub.UnequipItem) — instead of this ViewModel's own independent copy of
-            // the same by-slot-type logic.
+            // Delegates to Inventory.UnequipSlot — the same method the multiplayer server
+            // calls (GameHub.UnequipItem).
             _character.Inventory.UnequipSlot(slotType, _character);
             RefreshEquipmentSlots();
         }
@@ -155,28 +150,45 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
     }
 
     /// <summary>
-    /// ViewModel for a single equipment slot.
+    /// ViewModel for a single equipment slot (a slot key from EquipmentType.AllSlots).
     /// </summary>
     public class EquipmentSlotViewModel : BaseViewModel
     {
         private string _slotType;
         private EquipmentItem _item;
         private Brush _borderColor;
+        private string _hint = "";
 
+        /// <summary>The slot key (Weapon, OffHand, ..., Ring1-Ring6, Accessory, Tool:Ore, ...).</summary>
         public string SlotType { get => _slotType; set => SetProperty(ref _slotType, value); }
         public EquipmentItem Item { get => _item; set => SetProperty(ref _item, value); }
         public Brush BorderColor { get => _borderColor; set => SetProperty(ref _borderColor, value); }
+        /// <summary>The empty slot's label.</summary>
+        public string Hint { get => _hint; set => SetProperty(ref _hint, value); }
 
         public EquipmentSlotViewModel(string slotType)
         {
             _slotType = slotType;
-            BorderColor = slotType switch
+            string type = EquipmentType.ItemTypeOfSlot(slotType);
+            BorderColor = type switch
             {
-                EquipmentType.Weapon    => new SolidColorBrush(Color.FromRgb(255, 183, 0)),
-                EquipmentType.Armor     => new SolidColorBrush(Color.FromRgb(30, 255, 0)),
-                EquipmentType.Accessory => new SolidColorBrush(Color.FromRgb(0, 112, 221)),
-                _                       => new SolidColorBrush(Colors.Gray)
+                EquipmentType.Weapon or EquipmentType.OffHand => new SolidColorBrush(Color.FromRgb(255, 183, 0)),
+                EquipmentType.Ring or EquipmentType.Accessory => new SolidColorBrush(Color.FromRgb(0, 112, 221)),
+                EquipmentType.Tool                           => new SolidColorBrush(Color.FromRgb(160, 120, 80)),
+                _                                            => new SolidColorBrush(Color.FromRgb(30, 255, 0)),
             };
+            RefreshHint();
+        }
+
+        public void RefreshHint()
+        {
+            string type = EquipmentType.ItemTypeOfSlot(_slotType);
+            string key = type switch
+            {
+                EquipmentType.Tool => "pg.inventory.slot.tool." + _slotType[(_slotType.IndexOf(':') + 1)..].ToLowerInvariant(),
+                _ => "pg.inventory.slot." + type.ToLowerInvariant(),
+            };
+            Hint = Myria.Lib.Core.Systems.Localization.T(key);
         }
     }
 }

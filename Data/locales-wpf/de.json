@@ -74,8 +74,17 @@
   "pg.inventory.title": "Inventar",
   "pg.inventory.equipment.title": "Ausrüstung",
   "pg.inventory.slot.weapon": "Waffe",
-  "pg.inventory.slot.armor": "Rüstung",
-  "pg.inventory.slot.accessory": "Accessoire",
+  "pg.inventory.slot.offhand": "Nebenhand",
+  "pg.inventory.slot.helmet": "Helm",
+  "pg.inventory.slot.armor": "Brust",
+  "pg.inventory.slot.gloves": "Handschuhe",
+  "pg.inventory.slot.pants": "Hose",
+  "pg.inventory.slot.boots": "Stiefel",
+  "pg.inventory.slot.ring": "Ring",
+  "pg.inventory.slot.accessory": "Amulett",
+  "pg.inventory.slot.tool.ore": "Spitzhacke",
+  "pg.inventory.slot.tool.tree": "Axt",
+  "pg.inventory.slot.tool.herb": "Sichel",
   "pg.inventory.slot.unequip": "Ausrüsten rückgängig",
   "pg.inventory.backpack.title": "Rucksack",
   "pg.inventory.moneybag.title": "Geldbeutel",
@@ -410,5 +419,6 @@
   "pg.rune_lexica.col_meaning": "Bekannte Bedeutung",
   "pg.rune_lexica.known": "Bekannt",
   "pg.rune_lexica.save_label": "Speichern",
-  "pg.rune_lexica.back": "← Zurück"
+  "pg.rune_lexica.back": "← Zurück",
+  "pg.inventory.wrong_slot": "Dieser Gegenstand passt nicht in diesen Platz."
 }

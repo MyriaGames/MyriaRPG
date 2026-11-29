@@ -9,14 +9,14 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
     {
         public MultiplayerEquipmentViewModel(Character character) : base(character) { }
 
-        protected override void ExecuteEquip(EquipmentItem equipment)
+        protected override void ExecuteEquip(EquipmentItem equipment, string slotType)
         {
-            _ = EquipAsync(equipment);
+            _ = EquipAsync(equipment, slotType);
         }
 
-        private async Task EquipAsync(EquipmentItem equipment)
+        private async Task EquipAsync(EquipmentItem equipment, string slotType)
         {
-            var result = await GameHubService.EquipItemAsync(equipment);
+            var result = await GameHubService.EquipItemToSlotAsync(equipment, slotType);
             // Success: the server's CharacterUpdated push (sent before this call returns) has
             // already applied the result - doing it again locally applied it twice.
             if (result.Success) RefreshEquipmentSlots();

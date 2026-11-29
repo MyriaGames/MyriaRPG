@@ -113,9 +113,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
             if (draggedItem.Item is EquipmentItem equipment)
             {
                 bool wasEquipped = false;
-                if (_character.WeaponSlot == equipment)        { _character.WeaponSlot = null;    wasEquipped = true; }
-                else if (_character.ArmorSlot == equipment)    { _character.ArmorSlot = null;     wasEquipped = true; }
-                else if (_character.AccessorySlot == equipment){ _character.AccessorySlot = null; wasEquipped = true; }
+                if (_character.SlotOf(equipment) is { } slot) { _character.Equipped[slot] = null; wasEquipped = true; }
 
                 if (wasEquipped)
                 {

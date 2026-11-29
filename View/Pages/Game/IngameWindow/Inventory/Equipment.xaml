@@ -12,9 +12,9 @@
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
 
         <Style x:Key="EquipmentSlotStyle" TargetType="ContentControl">
-            <Setter Property="Width"  Value="80"/>
-            <Setter Property="Height" Value="80"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Width"  Value="56"/>
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -110,56 +110,31 @@
                     </DockPanel>
                 </Border>
 
-                <!-- Equipment slots -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <ContentControl x:Name="WeaponSlot"
-                           Style="{StaticResource EquipmentSlotStyle}"
-                           DataContext="{Binding WeaponSlot}"
-                           Tag="{Binding DataContext.WeaponHint, RelativeSource={RelativeSource AncestorType=Page}}"
-                           AllowDrop="True"
-                           Drop="EquipmentSlot_Drop"
-                           DragOver="EquipmentSlot_DragOver"
-                           PreviewMouseLeftButtonDown="EquipmentSlot_PreviewMouseLeftButtonDown"
-                           PreviewMouseRightButtonDown="EquipmentSlot_PreviewMouseRightButtonDown"
-                           MouseEnter="EquipmentSlot_MouseEnter"
-                           MouseLeave="EquipmentSlot_MouseLeave">
-                        <Border BorderBrush="{Binding BorderColor}" BorderThickness="2" CornerRadius="3">
-                            <ContentControl Content="{Binding Item}" Style="{StaticResource IconSwitcherStyle}"/>
-                        </Border>
-                    </ContentControl>
-
-                    <ContentControl x:Name="ArmorSlot"
-                           Style="{StaticResource EquipmentSlotStyle}"
-                           DataContext="{Binding ArmorSlot}"
-                           Tag="{Binding DataContext.ArmorHint, RelativeSource={RelativeSource AncestorType=Page}}"
-                           AllowDrop="True"
-                           Drop="EquipmentSlot_Drop"
-                           DragOver="EquipmentSlot_DragOver"
-                           PreviewMouseLeftButtonDown="EquipmentSlot_PreviewMouseLeftButtonDown"
-                           PreviewMouseRightButtonDown="EquipmentSlot_PreviewMouseRightButtonDown"
-                           MouseEnter="EquipmentSlot_MouseEnter"
-                           MouseLeave="EquipmentSlot_MouseLeave">
-                        <Border BorderBrush="{Binding BorderColor}" BorderThickness="2" CornerRadius="3">
-                            <ContentControl Content="{Binding Item}" Style="{StaticResource IconSwitcherStyle}"/>
-                        </Border>
-                    </ContentControl>
-
-                    <ContentControl x:Name="AccessorySlot"
-                           Style="{StaticResource EquipmentSlotStyle}"
-                           DataContext="{Binding AccessorySlot}"
-                           Tag="{Binding DataContext.AccessoryHint, RelativeSource={RelativeSource AncestorType=Page}}"
-                           AllowDrop="True"
-                           Drop="EquipmentSlot_Drop"
-                           DragOver="EquipmentSlot_DragOver"
-                           PreviewMouseLeftButtonDown="EquipmentSlot_PreviewMouseLeftButtonDown"
-                           PreviewMouseRightButtonDown="EquipmentSlot_PreviewMouseRightButtonDown"
-                           MouseEnter="EquipmentSlot_MouseEnter"
-                           MouseLeave="EquipmentSlot_MouseLeave">
-                        <Border BorderBrush="{Binding BorderColor}" BorderThickness="2" CornerRadius="3">
-                            <ContentControl Content="{Binding Item}" Style="{StaticResource IconSwitcherStyle}"/>
-                        </Border>
-                    </ContentControl>
-                </StackPanel>
+                <!-- Equipment slots (v0.3 revamp: weapons, armor, six rings, amulet, tools) -->
+                <ItemsControl ItemsSource="{Binding Slots}" HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ContentControl Style="{StaticResource EquipmentSlotStyle}"
+                                   Tag="{Binding Hint}"
+                                   AllowDrop="True"
+                                   Drop="EquipmentSlot_Drop"
+                                   DragOver="EquipmentSlot_DragOver"
+                                   PreviewMouseLeftButtonDown="EquipmentSlot_PreviewMouseLeftButtonDown"
+                                   PreviewMouseRightButtonDown="EquipmentSlot_PreviewMouseRightButtonDown"
+                                   MouseEnter="EquipmentSlot_MouseEnter"
+                                   MouseLeave="EquipmentSlot_MouseLeave">
+                                <Border BorderBrush="{Binding BorderColor}" BorderThickness="2" CornerRadius="3">
+                                    <ContentControl Content="{Binding Item}" Style="{StaticResource IconSwitcherStyle}"/>
+                                </Border>
+                            </ContentControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
             </StackPanel>
         </Border>

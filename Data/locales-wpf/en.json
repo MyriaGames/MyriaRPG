@@ -74,8 +74,17 @@
   "pg.inventory.title": "Inventory",
   "pg.inventory.equipment.title": "Equipment",
   "pg.inventory.slot.weapon": "Weapon",
-  "pg.inventory.slot.armor": "Armor",
-  "pg.inventory.slot.accessory": "Accessory",
+  "pg.inventory.slot.offhand": "Off-hand",
+  "pg.inventory.slot.helmet": "Helmet",
+  "pg.inventory.slot.armor": "Chest",
+  "pg.inventory.slot.gloves": "Gloves",
+  "pg.inventory.slot.pants": "Pants",
+  "pg.inventory.slot.boots": "Boots",
+  "pg.inventory.slot.ring": "Ring",
+  "pg.inventory.slot.accessory": "Amulet",
+  "pg.inventory.slot.tool.ore": "Pickaxe",
+  "pg.inventory.slot.tool.tree": "Axe",
+  "pg.inventory.slot.tool.herb": "Sickle",
   "pg.inventory.slot.unequip": "Unequip",
   "pg.inventory.backpack.title": "Backpack",
   "pg.inventory.moneybag.title": "Money Bag",
@@ -410,5 +419,6 @@
   "pg.rune_lexica.col_meaning": "Known Meaning",
   "pg.rune_lexica.known": "Known",
   "pg.rune_lexica.save_label": "Save",
-  "pg.rune_lexica.back": "← Back"
+  "pg.rune_lexica.back": "← Back",
+  "pg.inventory.wrong_slot": "That item doesn't go in this slot."
 }
