@@ -19,6 +19,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         public string ItemId   { get; init; } = "";
         public string Name     { get; init; } = "";
         public int    Quantity { get; init; }
+        public int    UpgradeLevel { get; init; }
+        public float  CraftQuality { get; init; } = 1f;
     }
 
     public class TradeViewModel : BaseViewModel
@@ -115,8 +117,11 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             ConfirmCommand    = new RelayCommand(Confirm, () => !ImReady);
             CancelCommand     = new RelayCommand(Cancel);
             SetGoldCommand    = new RelayCommand(SetGold);
-            RemoveItemCommand = new RelayCommand<string>(itemId =>
-                _ = GameHubService.RemoveTradeItemAsync(itemId));
+            RemoveItemCommand = new RelayCommand<TradeItemVm>(item =>
+            {
+                if (item is not null)
+                    _ = GameHubService.RemoveTradeItemInstanceAsync(item.ItemId, item.UpgradeLevel, item.CraftQuality);
+            });
             DismissResultCommand = new RelayCommand(() => ResultMessage = null);
 
             GameHubService.TradeUpdated   += OnUpdated;
@@ -169,10 +174,8 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         {
             MyItems.Clear();
             TheirItems.Clear();
-            foreach (var i in snap.MyItems)
-                MyItems.Add(new TradeItemVm { ItemId = i.ItemId, Name = i.Name, Quantity = i.Quantity });
-            foreach (var i in snap.TheirItems)
-                TheirItems.Add(new TradeItemVm { ItemId = i.ItemId, Name = i.Name, Quantity = i.Quantity });
+            foreach (var i in snap.MyItems)  MyItems.Add(ToVm(i));
+            foreach (var i in snap.TheirItems) TheirItems.Add(ToVm(i));
             MyGold        = snap.MyGold;
             TheirGold     = snap.TheirGold;
             ImReady       = snap.ImReady;
@@ -217,9 +220,21 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             Application.Current.Dispatcher.Invoke(() => ShowResult(msg, closeWindow: true));
         }
 
+        // The upgrade level is part of what's offered: a +7 sword shows as such on both sides.
+        private static TradeItemVm ToVm(TradeItem i) => new()
+        {
+            ItemId = i.ItemId,
+            Name = i.UpgradeLevel > 0 ? $"{i.Name} +{i.UpgradeLevel}" : i.Name,
+            Quantity = i.Quantity,
+            UpgradeLevel = i.UpgradeLevel,
+            CraftQuality = i.CraftQuality
+        };
+
         public void AddItemByDrop(InventoryItemViewModel item)
         {
-            if (item?.Item != null)
+            if (item?.Item is Myria.Lib.Core.Entities.Items.EquipmentItem eq)
+                _ = GameHubService.AddTradeItemInstanceAsync(eq.Id, 1, eq.UpgradeLevel, eq.CraftQuality);
+            else if (item?.Item != null)
                 _ = GameHubService.AddTradeItemAsync(item.Item.Id, 1);
         }
 

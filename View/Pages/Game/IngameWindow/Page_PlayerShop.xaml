@@ -291,7 +291,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{Binding ItemId}" Style="{StaticResource ShopBodyText}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="0" Text="{Binding DisplayName}" Style="{StaticResource ShopBodyText}" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Column="1" Text="{Binding Quantity, StringFormat='×{0}'}"
                                                Foreground="{DynamicResource Brush.Muted}" FontFamily="{StaticResource Font.Body}" FontSize="11"
                                                VerticalAlignment="Center" Margin="8,0"/>

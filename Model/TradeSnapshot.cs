@@ -1,6 +1,7 @@
 namespace Myria.Wpf.Model
 {
-    public record TradeItem(string ItemId, string Name, int Quantity);
+    // UpgradeLevel/CraftQuality: which equipment piece is offered (0 / 1 for anything else).
+    public record TradeItem(string ItemId, string Name, int Quantity, int UpgradeLevel = 0, float CraftQuality = 1f);
 
     public record TradeSnapshot(
         List<TradeItem> MyItems,
