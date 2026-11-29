@@ -101,7 +101,16 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.NpcInteraction
             OnPropertyChanged(nameof(NextLabel));
         }
 
-        private void PerformAction() => ExecuteQuestAction();
+        private void PerformAction()
+        {
+            // Rewards that don't fit would be lost (the server refuses such a hand-in too).
+            if (_isReturn && !_quest.CanReceiveRewards(_character))
+            {
+                LineText = Localization.T("quest.reward.noSpace");
+                return;
+            }
+            ExecuteQuestAction();
+        }
 
         protected virtual void ExecuteQuestAction()
         {

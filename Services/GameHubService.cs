@@ -16,6 +16,9 @@ namespace Myria.Wpf.Services
         public static event Action? HubConnected;
         public static event Action? ForceLoggedOut;
         public static event Action<List<string>>? VersionMismatch; // server's currently-allowed client versions
+        /// <summary>The online connection is gone for good (first connect failed, or automatic
+        /// reconnect gave up) while still logged in online.</summary>
+        public static event Action? ConnectionLost;
         public static event Action<string, string, string>? ChatMessageReceived; // sender, message, channel
         public static event Action<string>? CharacterEntered;
         public static event Action<string>? CharacterLeft;
@@ -32,7 +35,7 @@ namespace Myria.Wpf.Services
         public static event Action<string, string>? TradeProposed;      // fromName, tradeId
         public static event Action<string>?         TradeStarted;       // partnerName
         public static event Action<TradeSnapshot>?  TradeUpdated;
-        public static event Action<TradeCompletedResult>? TradeCompleted;
+        public static event Action? TradeCompleted;
         public static event Action<string>?         TradeCancelled;     // reason
 
         // Group combat events
@@ -111,8 +114,11 @@ namespace Myria.Wpf.Services
             _connection.On<TradeSnapshot>("TradeUpdated", snap =>
                 Dispatch(() => TradeUpdated?.Invoke(snap)));
 
-            _connection.On<TradeCompletedResult>("TradeCompleted", result =>
-                Dispatch(() => TradeCompleted?.Invoke(result)));
+            // The server sends "TradeCompleted" without arguments (items and gold arrive through
+            // the CharacterUpdated push just before it). A one-argument handler was never bound,
+            // so the trade window stayed open after every finished trade.
+            _connection.On("TradeCompleted", () =>
+                Dispatch(() => TradeCompleted?.Invoke()));
 
             _connection.On<string>("TradeCancelled", reason =>
                 Dispatch(() => TradeCancelled?.Invoke(reason)));
@@ -221,6 +227,19 @@ namespace Myria.Wpf.Services
                 CharacterUpdated?.Invoke(update);
             }));
 
+            // Without this the game silently carried on with the offline view models against the
+            // server character: nothing done after that was ever saved (SaveSession is a no-op
+            // while disconnected) and it was all gone on the next login.
+            var thisConnection = _connection;
+            _connection.Closed += _ =>
+            {
+                // DisconnectAsync clears _connection before stopping, so a deliberate logout or
+                // character switch doesn't count as lost.
+                if (ReferenceEquals(_connection, thisConnection) && ServerApiService.Token is not null)
+                    Dispatch(() => ConnectionLost?.Invoke());
+                return Task.CompletedTask;
+            };
+
             _connection.Reconnected += _ =>
             {
                 Dispatch(() => HubConnected?.Invoke());
@@ -232,7 +251,13 @@ namespace Myria.Wpf.Services
                 await _connection.StartAsync();
                 Dispatch(() => HubConnected?.Invoke());
             }
-            catch { /* hub unavailable — game continues in single-player mode */ }
+            catch
+            {
+                // Logged in online but the game server can't be reached: playing on offline would
+                // lose everything (see Closed above).
+                if (ReferenceEquals(_connection, thisConnection) && ServerApiService.Token is not null)
+                    Dispatch(() => ConnectionLost?.Invoke());
+            }
         }
 
         public static async Task DisconnectAsync()

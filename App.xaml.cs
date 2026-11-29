@@ -139,22 +139,67 @@ namespace Myria.Wpf
         {
             GameService.SessionStarted += _ => DayCycleManager.StartInactivityTimer();
             GameService.SessionStarted += character => ClassManager.ApplyDailyPenalty(character);
+            // Each session start used to add the knowledge gather bonus again and subscribe one more
+            // DayAdvanced handler bound to that session's character (never removed): relogging grew
+            // gather charges without limit, and daily ticks kept running for old characters.
+            // Now: one DayAdvanced handler for the current character, the bonus at most once per game day.
             GameService.SessionStarted += character =>
             {
-                int bonus = JobManager.GetGatherKnowledgeBonus(character);
-                if (bonus > 0)
-                    foreach (var room in RoomService.AllRooms.Where(r => r.GatheringSpots.Count > 0))
-                        room.AddGatherBonus(bonus);
-
-                DayCycleManager.DayAdvanced += day =>
-                {
-                    JobManager.ApplyDailyTicks(character, day);
-                    int b = JobManager.GetGatherKnowledgeBonus(character);
-                    if (b > 0)
-                        foreach (var r in RoomService.AllRooms.Where(r => r.GatheringSpots.Count > 0))
-                            r.AddGatherBonus(b);
-                };
+                _sessionCharacter = character;
+                ApplyGatherBonusOncePerDay(character, GameService.Game.GameDay);
             };
+            DayCycleManager.DayAdvanced += day =>
+            {
+                var character = _sessionCharacter;
+                if (character is null) return;
+                JobManager.ApplyDailyTicks(character, day);
+                ApplyGatherBonusOncePerDay(character, day);
+            };
+        }
+
+        // Offline progress was only saved by the Save / Save & Quit buttons: closing the window
+        // (X, Alt+F4) or logging off Windows dropped everything since the last manual save.
+        protected override void OnExit(ExitEventArgs e)
+        {
+            SaveOfflineGame();
+            base.OnExit(e);
+        }
+
+        protected override void OnSessionEnding(SessionEndingCancelEventArgs e)
+        {
+            SaveOfflineGame();
+            base.OnSessionEnding(e);
+        }
+
+        private static void SaveOfflineGame()
+        {
+            try
+            {
+                // Online characters live on the server (saved there on disconnect); only an offline
+                // game in progress is saved here - not a stale character on the selection screen.
+                if (!Navigation.Current.IsInGame || ServerApiService.Token is not null) return;
+                var user = UserAccountService.CurrentUser;
+                var character = UserAccountService.CurrentCharacter;
+                if (user is not null && character is not null)
+                    CharacterService.SaveCharacter(user, character);
+            }
+            catch
+            {
+                // Shutting down: nothing sensible left to do with a failed save.
+            }
+        }
+
+        private static Character? _sessionCharacter;
+        private static int _gatherBonusDay = -1;
+
+        private static void ApplyGatherBonusOncePerDay(Character character, int day)
+        {
+            if (_gatherBonusDay == day) return;
+            _gatherBonusDay = day;
+            int bonus = JobManager.GetGatherKnowledgeBonus(character);
+            if (bonus > 0)
+                foreach (var room in RoomService.AllRooms.Where(r => r.GatheringSpots.Count > 0))
+                    room.AddGatherBonus(bonus);
         }
 
         private void InstallErrorHandlers()
