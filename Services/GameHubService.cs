@@ -191,7 +191,6 @@ namespace Myria.Wpf.Services
             _connection.On<string, bool>  ("GuildMemberLeft",    (n, kicked) => Dispatch(() => GuildMemberLeft?.Invoke(n, kicked)));
             _connection.On<string, string>("GuildRankChanged",   (n, r)     => Dispatch(() => GuildRankChanged?.Invoke(n, r)));
             _connection.On<string, string>("GuildLeaderChanged", (o, nu)    => Dispatch(() => GuildLeaderChanged?.Invoke(o, nu)));
-            _connection.On<string>        ("GuildRookieAdded",   n          => Dispatch(() => GuildRookieAdded?.Invoke(n)));
             _connection.On              ("GuildDisbanded",                () => Dispatch(() => GuildDisbanded?.Invoke()));
             _connection.On              ("GuildLeft",                     () => Dispatch(() => GuildLeft?.Invoke()));
             _connection.On              ("GuildKicked",                   () => Dispatch(() => GuildKicked?.Invoke()));
@@ -905,7 +904,6 @@ namespace Myria.Wpf.Services
         public static event Action<string, bool>?   GuildMemberLeft;      // name, wasKicked
         public static event Action<string, string>? GuildRankChanged;     // name, newRank
         public static event Action<string, string>? GuildLeaderChanged;   // oldLeader, newLeader
-        public static event Action<string>?         GuildRookieAdded;     // name
         public static event Action?                 GuildDisbanded;
         public static event Action?                 GuildLeft;
         public static event Action?                 GuildKicked;

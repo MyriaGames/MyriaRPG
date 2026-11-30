@@ -215,7 +215,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             GameHubService.GuildMemberLeft     += OnMemberLeft;
             GameHubService.GuildRankChanged    += OnRankChanged;
             GameHubService.GuildLeaderChanged  += OnLeaderChanged;
-            GameHubService.GuildRookieAdded    += OnRookieAdded;
             GameHubService.GuildDisbanded      += OnGuildDisbanded;
             GameHubService.GuildLeft           += OnGuildLeft;
             GameHubService.GuildKicked         += OnGuildKicked;
@@ -234,7 +233,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             GameHubService.GuildMemberLeft     -= OnMemberLeft;
             GameHubService.GuildRankChanged    -= OnRankChanged;
             GameHubService.GuildLeaderChanged  -= OnLeaderChanged;
-            GameHubService.GuildRookieAdded    -= OnRookieAdded;
             GameHubService.GuildDisbanded      -= OnGuildDisbanded;
             GameHubService.GuildLeft           -= OnGuildLeft;
             GameHubService.GuildKicked         -= OnGuildKicked;
@@ -347,7 +345,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         private void OnMemberLeft(string name, bool kicked) => Reload();
         private void OnRankChanged(string name, string newRank) => Reload();
         private void OnLeaderChanged(string oldLeader, string newLeader) => Reload();
-        private void OnRookieAdded(string name) => Reload();
         private void OnGuildDisbanded() { IsInGuild = false; Members.Clear(); Rookies.Clear(); StatusMessage = "Your guild was disbanded."; }
         private void OnGuildLeft() { IsInGuild = false; Members.Clear(); Rookies.Clear(); Reload(); }
         private void OnGuildKicked() { IsInGuild = false; Members.Clear(); Rookies.Clear(); StatusMessage = "You were removed from the guild."; Reload(); }

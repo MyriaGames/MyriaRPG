@@ -346,7 +346,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             OnPropertyChanged(nameof(EmptyStateVisibility));
         }
 
-        private void ReturnQuest(QuestListItemVm? questVm)
+        private async void ReturnQuest(QuestListItemVm? questVm)
         {
             if (questVm == null) return;
             var active = _character.ActiveQuests.FirstOrDefault(q => q.Id == questVm.Id);
@@ -354,6 +354,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             if (!active.IsRepeatable) return;                   // non-repeatables must be returned at the NPC
             if (!HasBeenCompletedBefore(active.Id)) return;     // first run must also go through the NPC
             if (!active.CanReceiveRewards(_character)) return;  // rewards that don't fit would be lost
+            // Online the server pays the rewards: a local-only hand-in came back on the next login.
+            if (Myria.Wpf.Services.GameHubService.IsConnected
+                && !await Myria.Wpf.Services.GameHubService.QuestActionAsync(active.Id, isReturn: true)) return;
 
             QuestManager.ConsumeRequiredItems(_character, active);
             active.GrantRewards(_character);
@@ -386,13 +389,16 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             OnPropertyChanged(nameof(EmptyStateVisibility));
         }
 
-        private void AcceptQuest(QuestListItemVm? questVm)
+        private async void AcceptQuest(QuestListItemVm? questVm)
         {
             if (questVm == null) return;
             if (!questVm.IsRepeatable || !HasBeenCompletedBefore(questVm.Id)) return;
 
             var template = QuestManager.GetQuestById(questVm.Id);
             if (template == null) return;
+            // Online the server has to hold it too, or it never counts kills for it.
+            if (Myria.Wpf.Services.GameHubService.IsConnected
+                && !await Myria.Wpf.Services.GameHubService.QuestActionAsync(template.Id, isReturn: false)) return;
 
             QuestManager.StartQuest(_character, template);   // also counts items already carried
 
