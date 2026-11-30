@@ -12,7 +12,7 @@ using Myria.Lib.Core.Systems.Enums;
 namespace Myria.Wpf.Services
 {
     /// <summary>
-    /// The painted art (v0.3, 2026-11-29; sources and licenses in Data/images/CREDITS.md): item icons
+    /// The painted art (v0.3, 2026-11-29; sources and licenses in CREDITS.md): item icons
     /// picked by what an item is, one icon per skill, and monster portraits for the fight HUD. Everything
     /// without art returns null, so callers keep their old vector icon or glyph.
     /// </summary>

@@ -70,7 +70,10 @@
       which is empty under PublishSingleFile and throws ArgumentNullException.
     -->
     <Resource Include="Data\images\fantasy-group-adventurers.jpg" />
-    <!-- painted art (v0.3): item and skill icons, monster portraits - credits in Data\images\CREDITS.md -->
+    <!-- the credits page reads the embedded copy; the file also ships next to the exe -->
+    <Resource Include="CREDITS.md" />
+    <None Update="CREDITS.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- painted art (v0.3): item and skill icons, monster portraits - credits in CREDITS.md -->
     <Resource Include="Data\images\icons\**\*.png" />
     <Resource Include="Data\images\portraits\**\*.jpg" />
     <Resource Include="Data\images\rooms\room.royas.main.jpg" />

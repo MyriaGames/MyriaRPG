@@ -36,6 +36,7 @@
   "pg.login.btn.switchToRegister": "Noch kein Konto? Registrieren",
   "pg.login.btn.switchToLogin": "Bereits registriert? Anmelden",
   "pg.start.btn.single": "Einzelspieler",
+  "pg.start.btn.credits": "Mitwirkende",
   "pg.start.btn.multiplayer": "Mehrspieler",
   "pg.hub.tbl.title": "Mehrspieler",
   "pg.hub.tbl.welcome": "Angemeldet als {0}",

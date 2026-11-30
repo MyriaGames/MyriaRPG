@@ -18,6 +18,7 @@ namespace Myria.Wpf.ViewModel.Pages
         private string _btnMultiplayer = string.Empty;
         private string _btnSettings = string.Empty;
         private string _btnQuit = string.Empty;
+        private string _btnCredits = string.Empty;
         private Type? _activeStartupPage;
         [LocalizedKey("pg.start.btn.single")]
         public string btnSingle
@@ -40,6 +41,13 @@ namespace Myria.Wpf.ViewModel.Pages
             private set { _btnSettings = value; OnPropertyChanged(nameof(btnSettings)); }
         }
 
+        [LocalizedKey("pg.start.btn.credits")]
+        public string btnCredits
+        {
+            get => _btnCredits;
+            private set { _btnCredits = value; OnPropertyChanged(nameof(btnCredits)); }
+        }
+
         [LocalizedKey("app.general.UI.quit")]
         public string btnQuit
         {
@@ -50,6 +58,7 @@ namespace Myria.Wpf.ViewModel.Pages
         public ICommand SingleCharacter {  get; }
         public ICommand Multiplayer { get; }
         public ICommand Settings { get; }
+        public ICommand Credits { get; }
         public ICommand Quit { get; }
 
         public ViewModel_StartupMenuPage()
@@ -59,6 +68,7 @@ namespace Myria.Wpf.ViewModel.Pages
             SingleCharacter = new RelayCommand(SingleCharacterAction);
             Multiplayer = new RelayCommand(MultiplayerAction);
             Settings = new RelayCommand(SettingsAction);
+            Credits = new RelayCommand(() => ToggleStartupSubPage(typeof(Page_Credits), () => new Page_Credits()));
             Quit = new RelayCommand(() => Application.Current.Shutdown());
         }
         private void SingleCharacterAction()

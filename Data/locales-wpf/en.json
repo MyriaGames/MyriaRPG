@@ -36,6 +36,7 @@
   "pg.login.btn.switchToRegister": "Need an account? Register",
   "pg.login.btn.switchToLogin": "Already have an account? Login",
   "pg.start.btn.single": "Single Character",
+  "pg.start.btn.credits": "Credits",
   "pg.start.btn.multiplayer": "Multiplayer",
   "pg.hub.tbl.title": "Multiplayer",
   "pg.hub.tbl.welcome": "Logged in as {0}",

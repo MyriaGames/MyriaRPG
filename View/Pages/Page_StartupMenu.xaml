@@ -113,6 +113,10 @@
                         Content="{Binding btnSettings}"
                         Command="{Binding Settings}"
                         Style="{StaticResource StartupMenuButton}"/>
+                <Button x:Name="btn_credits"
+                        Content="{Binding btnCredits}"
+                        Command="{Binding Credits}"
+                        Style="{StaticResource StartupMenuButton}"/>
                 <Button x:Name="btn_quit"
                         Content="{Binding btnQuit}"
                         Command="{Binding Quit}"

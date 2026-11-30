@@ -1,0 +1,22 @@
+<Page x:Class="Myria.Wpf.View.Pages.Page_Credits"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="600" d:DesignWidth="520"
+      Title="Page_Credits">
+
+    <Border Background="{DynamicResource Brush.MainPanelGradient}"
+            BorderBrush="{DynamicResource Brush.Gold}"
+            BorderThickness="1"
+            CornerRadius="2"
+            Padding="8"
+            Effect="{StaticResource Effect.PanelShadow}">
+        <FlowDocumentScrollViewer x:Name="Viewer"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  IsToolBarVisible="False"
+                                  Focusable="False"/>
+    </Border>
+</Page>
