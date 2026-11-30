@@ -43,7 +43,9 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
 
         private async Task SellAsync(InventoryItemViewModel itemViewModel, int amount)
         {
-            var result = await GameHubService.SellItemToNpcAsync(itemViewModel.Item.Id, amount);
+            var result = itemViewModel.Item is Myria.Lib.Core.Entities.Items.EquipmentItem piece
+                ? await GameHubService.SellItemToNpcInstanceAsync(piece.Id, amount, piece.UpgradeLevel, piece.CraftQuality)
+                : await GameHubService.SellItemToNpcAsync(itemViewModel.Item.Id, amount);
             // Success: the server's CharacterUpdated push (sent before this call returns) has
             // already applied the result - doing it again locally applied it twice.
             if (result != null && result.Success)

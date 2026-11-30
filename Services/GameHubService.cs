@@ -640,6 +640,14 @@ namespace Myria.Wpf.Services
             return null;
         }
 
+        /// <summary>Sells exactly this equipment piece (its upgrade level and craft quality), not the first with its id.</summary>
+        public static async Task<NpcSellResult?> SellItemToNpcInstanceAsync(string itemId, int quantity, int upgradeLevel, float craftQuality)
+        {
+            if (_connection?.State == HubConnectionState.Connected)
+                try { return await _connection.InvokeAsync<NpcSellResult>("SellItemToNpcInstance", itemId, quantity, upgradeLevel, craftQuality); } catch { }
+            return null;
+        }
+
         // ── Inventory ─────────────────────────────────────────────────────────
 
         public static async Task<EquipItemResult> EquipItemAsync(string itemId)
@@ -706,6 +714,13 @@ namespace Myria.Wpf.Services
         /// <summary>Mirrors client-side quest accept/return onto the server's session character
         /// (see GameHub.QuestAction) - without this, quest rewards (including XP) never reach
         /// the server's session copy.</summary>
+        public static async Task<bool> AbandonQuestAsync(string questId)
+        {
+            if (_connection?.State == HubConnectionState.Connected)
+                try { return await _connection.InvokeAsync<bool>("AbandonQuest", questId); } catch { }
+            return false;
+        }
+
         public static async Task<bool> QuestActionAsync(string questId, bool isReturn)
         {
             if (_connection?.State == HubConnectionState.Connected)

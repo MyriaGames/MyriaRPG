@@ -329,12 +329,15 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             OnPropertyChanged(nameof(IsSelectedQuestDirectlyAcceptable));
             OnPropertyChanged(nameof(IsGiverNpcHintVisible));
         }
-        private void AbandonQuest(QuestListItemVm? quest)
+        private async void AbandonQuest(QuestListItemVm? quest)
         {
             if (quest == null)
                 return;
             Quest? playQuest = _character.ActiveQuests.FirstOrDefault(a => a.Id == quest.Id);
             if (playQuest == null) return;
+            // Online the server holds the quest (it counts kills and comes back on login): ask it
+            // first, and only drop it here when it agreed (CON-003).
+            if (Myria.Wpf.Services.GameHubService.IsConnected && !await Myria.Wpf.Services.GameHubService.AbandonQuestAsync(quest.Id)) return;
             _character.ActiveQuests.Remove(playQuest);
             Quests.Remove(quest);
             OnPropertyChanged(nameof(ActiveCountLabel));
