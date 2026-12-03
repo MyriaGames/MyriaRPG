@@ -238,7 +238,6 @@ namespace Myria.Wpf.ViewModel.UserControls
             nav.RegisterView(Nav.Quest,              NavigationFrameType.CharacterMenu, () => new Page_QuestList());
             nav.RegisterView(Nav.Friends,            NavigationFrameType.CharacterMenu, () => new Page_Friends());
             nav.RegisterView(Nav.Inventory,          NavigationFrameType.CharacterMenu, () => new InventoryPage(UserAccountService.CurrentCharacter));
-            nav.RegisterView(Nav.SkillSlot,          NavigationFrameType.CharacterMenu, () => new Page_SkillSlots());
             nav.RegisterView(Nav.Runes,              NavigationFrameType.CharacterMenu, () => new Page_Runes());
             nav.RegisterView(Nav.RuneDrawing,        NavigationFrameType.CharacterMenu, () => new Page_RuneDrawing());
             nav.RegisterView(Nav.RuneLexica,         NavigationFrameType.CharacterMenu, () => new Page_RuneLexica());
@@ -465,7 +464,7 @@ namespace Myria.Wpf.ViewModel.UserControls
             if (ServerApiService.Token is not null)
             {
                 // Multiplayer: save through the hub's SaveSession, which persists the server's own
-                // authoritative session character (the same one every SlotSkill/UnslotSkill/etc.
+                // authoritative session character (the same one every SpendSkillPoint/EquipItem/etc.
                 // confirm actually mutates) - not a separate REST save of the client's local copy.
                 // The two used to race: this REST call ran first here, then DisconnectAsync() in
                 // OpenMainMenuAsync/SaveAndQuitAsync triggered the server's own OnDisconnectedAsync

@@ -10,7 +10,7 @@
 
     <Page.Resources>
 
-        <!-- Tab-style button (header action: Manage Slots) -->
+        <!-- Tab-style button -->
         <Style x:Key="TabButton" TargetType="Button">
             <Setter Property="Height"          Value="38"/>
             <Setter Property="Foreground"      Value="{DynamicResource Brush.Muted}"/>
@@ -125,14 +125,6 @@
                                    Margin="18,6,0,0"/>
                     </StackPanel>
 
-                    <!-- Action buttons -->
-                    <StackPanel Grid.Column="1" Orientation="Horizontal"
-                                VerticalAlignment="Center" Margin="0,0,0,10">
-                        <Button Content="{Binding TblManageSlots}"
-                                Command="{Binding OpenSlotsCommand}"
-                                Style="{StaticResource TabButton}"
-                                Padding="16,0"/>
-                    </StackPanel>
 
                     <!-- Bottom gold rule -->
                     <Rectangle Grid.ColumnSpan="2"

@@ -365,13 +365,6 @@ namespace Myria.Wpf.Services
                         LastSkillUsedDay = j.LastSkillUsedDay
                     }).ToList(),
 
-                    SkillSlots = character.SkillSlots.Select((slot, idx) => new SkillSlotDto
-                    {
-                        SlotIndex = idx,
-                        Source    = (int)slot.Source,
-                        SkillId   = slot.SkillId
-                    }).ToList(),
-
                     SkillProgress = character.SkillProgress.Select(sp => new SkillProgressDto
                     {
                         SkillId             = sp.SkillId,
@@ -555,15 +548,6 @@ namespace Myria.Wpf.Services
                         LastSkillUsedDay = j.LastSkillUsedDay
                     });
 
-                // ── Skill Slots ───────────────────────────────────────────────────
-                character.SkillSlots.Clear();
-                foreach (var slot in dto.SkillSlots.OrderBy(s => s.SlotIndex))
-                    character.SkillSlots.Add(new SkillSlot
-                    {
-                        Source  = (SlottedSkillSource)slot.Source,
-                        SkillId = slot.SkillId
-                    });
-
                 // ── Skill Progress ───────────────────────────────────────────────────
                 character.SkillProgress.Clear();
                 foreach (var sp in dto.SkillProgress)
@@ -612,8 +596,6 @@ namespace Myria.Wpf.Services
                 character.ValidateQuestStatuses();
                 SkillFactory.UpdateSkills(character);
                 BaseRuneService.ResolveRunes(character);
-                SkillSlotService.ResolveSlots(character);
-                SkillSlotService.MigrateIfEmpty(character);
                 Myria.Lib.Core.Services.Manager.RaceMigration.Apply(character); // v0.3: retired races -> lore races
                 character.Inventory.SplitOverfullStacks(); // repairs equipment merged by the old stack-to-50 bug
                 foreach (var sp in character.SkillProgress.ToList())
@@ -921,7 +903,6 @@ namespace Myria.Wpf.Services
             public List<string>             CompletedQuestIds   { get; set; } = new();
             public List<RepeatableQuestDto> RepeatableQuests    { get; set; } = new();
             public List<JobDto>             Jobs                { get; set; } = new();
-            public List<SkillSlotDto>       SkillSlots          { get; set; } = new();
             public List<SkillProgressDto>   SkillProgress       { get; set; } = new();
             public List<KnownRuneDto>       KnownRunes          { get; set; } = new();
             public List<RuneDictEntryDto>   RuneDictionary      { get; set; } = new();
@@ -966,13 +947,6 @@ namespace Myria.Wpf.Services
             public long   FameXp         { get; set; }
             public int    LastFameTickDay  { get; set; }
             public int    LastSkillUsedDay { get; set; }
-        }
-
-        private class SkillSlotDto
-        {
-            public int    SlotIndex { get; set; }
-            public int    Source    { get; set; }
-            public string SkillId   { get; set; } = "";
         }
 
         private class SkillProgressDto

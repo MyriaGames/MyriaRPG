@@ -49,7 +49,7 @@ namespace Myria.Wpf.Services
         Trade = 29,
         Shop = 30,
         AddFriend = 31,
-        SkillSlot = 33,
+        // 33 was SkillSlot (skill slots removed in v0.3)
         EquipmentPanel = 34,
         InventoryPanel = 35,
         MoneyPanel = 36,

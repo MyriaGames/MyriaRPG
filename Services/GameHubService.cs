@@ -758,27 +758,6 @@ namespace Myria.Wpf.Services
 
         // ── Skills ────────────────────────────────────────────────────────────
 
-        public static async Task<bool> SlotSkillAsync(string source, string skillId)
-        {
-            if (_connection?.State == HubConnectionState.Connected)
-                try { return await _connection.InvokeAsync<bool>("SlotSkill", source, skillId); } catch { }
-            return false;
-        }
-
-        public static async Task<bool> UnslotSkillAsync(string source, string skillId)
-        {
-            if (_connection?.State == HubConnectionState.Connected)
-                try { return await _connection.InvokeAsync<bool>("UnslotSkill", source, skillId); } catch { }
-            return false;
-        }
-
-        public static async Task<bool> ReorderSkillSlotAsync(int fromIndex, int toIndex)
-        {
-            if (_connection?.State == HubConnectionState.Connected)
-                try { return await _connection.InvokeAsync<bool>("ReorderSkillSlot", fromIndex, toIndex); } catch { }
-            return false;
-        }
-
         public static async Task<bool> SpendSkillPointAsync(string skillId, string upgradeId)
         {
             if (_connection?.State == HubConnectionState.Connected)

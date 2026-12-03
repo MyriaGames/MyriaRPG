@@ -349,17 +349,6 @@ namespace Myria.Wpf.ViewModel.Pages
             StartingEquipmentService.GrantStartingEquipment(character);
             SkillFactory.UpdateSkills(character);
 
-            // Every load path (ServerApiService.LoadCharacterAsync, SqlCharacterRepository.LoadAsync
-            // used by the multiplayer hub, CharacterService.LoadCharacter) calls this to auto-fill
-            // SkillSlots from an empty list - this creation path never did. For multiplayer that's
-            // not just a cosmetic gap: the server independently loads/migrates this same character
-            // the moment it attaches a session (GameHub.LoadCharacter), so without this the two
-            // sides pick different starting slot state from the start - the server ends up with
-            // slot 1 already filled (from its own migration) while the client shows 0 slots used,
-            // so the very next skill the player tries to slot gets silently rejected (server is
-            // already at cap) and reverts client-side, looking like "it assigned then un-assigned
-            // itself" for every attempt until a relog re-syncs both sides to the same migrated state.
-            SkillSlotService.MigrateIfEmpty(character);
 
             // Character's constructor snapshots CurrentHealth/CurrentMana from MaxHealth/MaxMana
             // before this object initializer's Class assignment above has run - Class is still its

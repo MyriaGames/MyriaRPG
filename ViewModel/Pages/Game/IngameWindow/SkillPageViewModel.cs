@@ -57,10 +57,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
         public ICommand NextPageCommand => _nextPageCommand;
 
         public ICommand OpenDetailsCommand { get; }
-        public ICommand OpenSlotsCommand { get; }
-
-        [LocalizedKey("pg.skill_slots.title")]
-        public string TblManageSlots { get; set; }
 
         public string WindowTitle
         {
@@ -101,7 +97,6 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             }
 
             OpenDetailsCommand = new RelayCommand<SkillVm?>(OpenDetails);
-            OpenSlotsCommand = new RelayCommand(() => Navigation.Current.Navigate(new Page_SkillSlots()));
 
             _prevPageCommand = new RelayCommand(() => CurrentPage--, () => _currentPage > 1);
             _nextPageCommand = new RelayCommand(() => CurrentPage++, () => _currentPage < TotalPages);

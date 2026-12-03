@@ -254,7 +254,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                 InitGroupCombat(pend);
                 _lastGroupLogIndex = _groupEncounter?.Log.Count ?? 0;
 
-                foreach (var (skill, _) in SkillSlotService.GetCombatSkills(character))
+                foreach (var skill in CombatSkillService.GetCombatSkills(character))
                     Skills.Add(new FightSkillVm(skill, ""));
             }
             else
@@ -279,7 +279,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
                     OnPropertyChanged(nameof(CharacterMpText));
                 };
 
-                foreach (var (skill, _) in SkillSlotService.GetCombatSkills(character))
+                foreach (var skill in CombatSkillService.GetCombatSkills(character))
                     Skills.Add(new FightSkillVm(skill, ""));
 
                 FlushNewLogEntries();

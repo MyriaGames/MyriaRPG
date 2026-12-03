@@ -119,7 +119,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow
             if (ServerApiService.Token is not null)
             {
                 // Multiplayer: save through the hub's SaveSession, which persists the server's own
-                // authoritative session character (the same one every SlotSkill/UnslotSkill/etc.
+                // authoritative session character (the same one every SpendSkillPoint/EquipItem/etc.
                 // confirm actually mutates) - not a separate REST save of the client's local copy.
                 // The two used to race: this REST call ran first here, then MainMenuAction's
                 // DisconnectAsync() triggered the server's own OnDisconnectedAsync save moments

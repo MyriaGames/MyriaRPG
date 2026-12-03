@@ -47,7 +47,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game
             _mySide = snap.SideA.Any(c => IsMe(c.Name)) ? 1 : 2;
             IsGroupCombat = true;
 
-            foreach (var (skill, _) in SkillSlotService.GetCombatSkills(character))
+            foreach (var skill in CombatSkillService.GetCombatSkills(character))
                 Skills.Add(new FightSkillVm(skill, ""));
 
             foreach (var c in Mine(snap))   GroupCharacters.Add(new GroupCombatantVm(c.Name, c.Hp, c.MaxHp, c.IsAlive, c.Level));
