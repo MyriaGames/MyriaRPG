@@ -97,7 +97,7 @@ namespace Myria.Wpf.ViewModel.Pages.Game.IngameWindow.Inventory
                 ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.level_too_low", equipment.RequiredLevel));
                 return;
             }
-            if (!EquipmentType.SlotsFor(equipment.SlotType, equipment.ToolType).Contains(slotType, StringComparer.OrdinalIgnoreCase))
+            if (!_character.EquipSlotsFor(equipment).Contains(slotType, StringComparer.OrdinalIgnoreCase))
             {
                 ShowNotification(Myria.Lib.Core.Systems.Localization.T("pg.inventory.wrong_slot"));
                 return;
