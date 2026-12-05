@@ -89,18 +89,24 @@ namespace Myria.Wpf.Services
         {
             var cls = e.AllowedClasses;
             bool Has(string c) => cls.Contains(c, StringComparer.OrdinalIgnoreCase);
-            bool plate = Has("Barbarian") || (Has("Knight") && !Has("Cleric"));
+            bool plate = Has("Barbarian") || (Has("Guardian") && !Has("Cleric"));
             bool leather = !plate && (Has("Rogue") || Has("Archer") || Has("Hunter")) && !Has("Cleric");
+            // Weapons and off-hands by their kind (v0.3 class rework); hammers, lances and spears use the
+            // sword icon until they get their own.
+            string? weapon = e.WeaponType switch
+            {
+                WeaponType.Bow or WeaponType.Crossbow or WeaponType.Slingshot => "crossbow",
+                WeaponType.Axe or WeaponType.Greataxe => "axe",
+                WeaponType.Dagger or WeaponType.Katana => "swordblood",
+                WeaponType.Sword or WeaponType.Greatsword or WeaponType.Hammer or WeaponType.Lance or WeaponType.Spear => "sword",
+                WeaponType.Soulblade => "sword",
+                WeaponType.Shield => "shield",
+                WeaponType.Tome => "bookholy",
+                _ => null,   // staves and wands: no painted icon yet
+            };
             return e.SlotType switch
             {
-                EquipmentType.Weapon when Has("Archer") || Has("Hunter") => "crossbow",
-                EquipmentType.Weapon when Has("Barbarian") && e.TwoHanded => "axe",
-                EquipmentType.Weapon when cls.Count == 1 && Has("Rogue") => "swordblood",
-                EquipmentType.Weapon when Has("Knight") || Has("Fighter") || Has("SoulsKnight") => "sword",
-                EquipmentType.OffHand when Has("Knight") || Has("SoulsKnight") => Has("SoulsKnight") && !Has("Knight") ? "shield2" : "shield",
-                EquipmentType.OffHand when Has("Fighter") => "axe",
-                EquipmentType.OffHand when Has("Rogue") => "sword",
-                EquipmentType.OffHand when Has("Cleric") => "bookholy",
+                EquipmentType.Weapon or EquipmentType.OffHand => weapon,
                 EquipmentType.Helmet => "helmet",
                 EquipmentType.Armor when plate => "armor",
                 EquipmentType.Armor when leather => "armorgold",

@@ -280,9 +280,9 @@ namespace Myria.Wpf.ViewModel.Pages
                     return;
                 }
 
-                // Rune magic was cut from this build's scope (see Herausforderungen 8.1); characters
-                // that are still RunicMage from before that decision must pick a new class first.
-                if (character.Class.Equals(CharacterClass.RunicMage, StringComparison.OrdinalIgnoreCase))
+                // v0.3 class rework: a character whose class was removed (Elemental, Arcane, Runic Mage)
+                // picks a new class first.
+                if (Myria.Lib.Core.Services.Manager.ClassMigration.NeedsNewClass(character))
                 {
                     Navigation.Current.Navigate(NavigationFrameType.Main, new Page_ClassReselection(character));
                     return;

@@ -13,8 +13,8 @@ using System.Windows.Input;
 namespace Myria.Wpf.ViewModel.Pages
 {
     /// <summary>
-    /// Shown instead of Page_Game when a character's current class is no longer selectable
-    /// (RunicMage — rune magic was cut from this build's scope, see Herausforderungen 8.1).
+    /// Shown instead of Page_Game when a character's class no longer exists (v0.3 class rework: Elemental,
+    /// Arcane and Runic Mage were removed - see ClassMigration).
     /// Mirrors ViewModel_RaceSelectionPage's "must resolve before entering the game" pattern.
     /// </summary>
     public class ViewModel_ClassReselectionPage : BaseViewModel
@@ -22,7 +22,7 @@ namespace Myria.Wpf.ViewModel.Pages
         private readonly Character _character;
 
         public string Title      => Localization.T("pg.class_reselect.title");
-        public string Subtitle   => Localization.T("pg.class_reselect.subtitle");
+        public string Subtitle   => Localization.T("pg.class_reselect.subtitle", Localization.T($"class.{_character.Class}"));
         public string BtnBack    => Localization.T("app.general.UI.back");
         public string BtnConfirm => Localization.T("pg.class_reselect.confirm");
 
@@ -55,13 +55,9 @@ namespace Myria.Wpf.ViewModel.Pages
         {
             _character = character;
 
-            // RunicMage is the reason we are here, so it is left out entirely rather than
-            // shown disabled (unlike the creation-page picker, which still shows it greyed out).
+            // Only classes that exist and the race allows (the removed one has no profile any more).
             foreach (var cls in ClassManager.GetAllowedClasses(character.Race))
-            {
-                if (cls.Equals(CharacterClass.RunicMage, StringComparison.OrdinalIgnoreCase)) continue;
                 Classes.Add(new ClassOptionVm(cls, OnClassSelected));
-            }
 
             ConfirmCommand = new RelayCommand(ConfirmAsync, () => SelectedClass != null);
             BackCommand    = new RelayCommand(goBack);
@@ -82,10 +78,12 @@ namespace Myria.Wpf.ViewModel.Pages
                 return;
             }
 
-            // Forced, one-time migration off a class that is no longer selectable — bypass the
-            // regular class-change cooldown that would otherwise gate ClassManager.SetClass.
-            _character.LastClassChanged = DateTime.MinValue;
-            ClassManager.SetClass(_character, SelectedClass.Class);
+            // The free choice off a removed class: no cooldown, the old class XP moves over.
+            if (!ClassMigration.TryChooseNewClass(_character, SelectedClass.Class))
+            {
+                ValidationText = Localization.T("pg.class_reselect.validation");
+                return;
+            }
 
             if (ServerApiService.Token is not null)
             {

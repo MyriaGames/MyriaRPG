@@ -266,7 +266,7 @@
   "pg.race_select.validation": "Please select a race to continue.",
   "pg.character.create.class.unavailable": "Not available in this build",
   "pg.class_reselect.title": "Choose a New Class",
-  "pg.class_reselect.subtitle": "Rune magic has been removed from this build. Please choose a new class to continue playing this character.",
+  "pg.class_reselect.subtitle": "Your class {0} was retired in this version. Choose a new class to keep playing this character - all of its class experience moves to the new class.",
   "pg.class_reselect.confirm": "Confirm Class",
   "pg.class_reselect.validation": "Please select a class to continue.",
   "app.general.UI.save": "Save",

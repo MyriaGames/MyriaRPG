@@ -266,7 +266,7 @@
   "pg.race_select.validation": "Bitte wähle eine Rasse aus, um fortzufahren.",
   "pg.character.create.class.unavailable": "In dieser Version nicht verfügbar",
   "pg.class_reselect.title": "Wähle eine neue Klasse",
-  "pg.class_reselect.subtitle": "Die Runenmagie wurde aus dieser Version entfernt. Bitte wähle eine neue Klasse, um mit diesem Charakter weiterzuspielen.",
+  "pg.class_reselect.subtitle": "Deine Klasse {0} gibt es in dieser Version nicht mehr. Wähle eine neue Klasse, um mit diesem Charakter weiterzuspielen - die gesamte Klassenerfahrung geht auf die neue Klasse über.",
   "pg.class_reselect.confirm": "Klasse bestätigen",
   "pg.class_reselect.validation": "Bitte wähle eine Klasse aus, um fortzufahren.",
   "app.general.UI.save": "Speichern",
